@@ -24,7 +24,7 @@ export async function POST(req: Request) {
   const message = typeof body.message === 'string' ? body.message.trim().slice(0, 5000) : '';
   // Honeypot: real visitors never fill this hidden field.
   if (typeof body.company === 'string' && body.company.trim()) return Response.json({ ok: true });
-  if (!name || !EMAIL.test(email) || message.length < 3) {
+  if (!name || !EMAIL.test(email) || !message) {
     return Response.json({ error: 'bad_request' }, { status: 400 });
   }
 

@@ -93,7 +93,7 @@ a:hover .roll .ch,button:hover .roll .ch,a:focus-visible .roll .ch,button:focus-
 .live{margin-top:22px;font:500 12px/1.5 var(--mono);color:var(--mute);display:flex;gap:10px;align-items:center;width:fit-content;max-width:100%}
 .live .dots{display:flex;gap:4px}.live .dots i{width:8px;height:8px;background:var(--c);animation:bob 1.4s ease-in-out infinite;animation-delay:calc(var(--d)*.15s)}
 @keyframes bob{50%{transform:translateY(-4px)}}
-.name{position:relative;z-index:2;margin:0;font-weight:900;font-size:clamp(96px,15vw,260px);line-height:.8;letter-spacing:-.065em;display:flex;padding-bottom:2vh;user-select:none;will-change:transform}
+.name{position:relative;z-index:4;margin:0;font-weight:900;font-size:clamp(96px,15vw,260px);line-height:.8;letter-spacing:-.065em;display:flex;padding-bottom:2vh;user-select:none;will-change:transform}
 .name .L{display:inline-block;will-change:transform;transition:font-weight .35s}
 .js .name .L{opacity:0}
 .portrait{position:absolute;right:max(4vw,18px);bottom:0;height:min(74vh,700px);aspect-ratio:640/644;z-index:3}
@@ -130,7 +130,8 @@ a:hover .roll .ch,button:hover .roll .ch,a:focus-visible .roll .ch,button:focus-
 .lens span{position:absolute;left:0;top:100%;margin-top:6px;background:var(--scout);color:#fff;font:500 10px/1 var(--mono);padding:4px 6px;white-space:nowrap}
 
 /* agents */
-#agents{position:absolute;left:0;top:0;width:100%;height:0;z-index:60;pointer-events:none}
+#agents{position:absolute;left:0;top:0;width:100%;height:0;z-index:67;pointer-events:none}
+.agent.fixed{position:fixed}
 .agent{position:absolute;left:0;top:0;will-change:transform;transition:opacity .5s}
 .agent.dim{opacity:.55}
 .agent svg{display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.28))}
@@ -159,6 +160,14 @@ a:hover .roll .ch,button:hover .roll .ch,a:focus-visible .roll .ch,button:focus-
 /* status bar */
 #log{position:fixed;left:0;right:0;bottom:0;z-index:65;height:38px;display:flex;align-items:center;gap:16px;padding:0 max(3vw,16px);background:var(--paper);border-top:1px solid var(--line);font:12px/1 var(--mono);transform:translateY(100%);transition:transform .7s var(--ez)}
 #log.on{transform:none}
+#log .bay{width:118px;height:26px;flex:none;border:1px dashed var(--line);position:relative}
+#log .bay::after{content:'agent bay';position:absolute;left:6px;top:50%;transform:translateY(-50%);font:500 9px var(--mono);color:var(--mute);opacity:.6;pointer-events:none}
+#log .bay.full::after{opacity:0}
+.agent.resting{z-index:66}
+.agent.resting .tag,.agent.resting .say{display:none}
+.agent.resting svg{transform:scale(.72);transform-origin:0 0}
+.agent.resting::after{content:'z';position:absolute;left:14px;top:-10px;font:600 10px var(--mono);color:var(--c);animation:zz 2.4s ease-in-out infinite}
+@keyframes zz{0%{opacity:0;transform:translate(0,4px)}40%{opacity:1}100%{opacity:0;transform:translate(6px,-8px)}}
 #log .lbl{color:var(--mute);white-space:nowrap}
 #log .lbl::before{content:'';display:inline-block;width:7px;height:7px;background:var(--ops);margin-right:8px;animation:blink 1.2s steps(2) infinite}
 #logLast{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -648,7 +657,7 @@ footer{overflow:hidden;border-top:1px solid var(--line);padding-bottom:70px}
  <div class="bubble" id="bbub" aria-live="polite">Ask me anything</div>
  <button type="button" class="bbot" id="bot" aria-label="Ask Mohab's AI agent" aria-expanded="false"><span class="ant"></span><span class="body"><span class="face"><span class="eyes"><i></i><i></i></span><span class="mouth"></span></span></span><span class="btag">ask me</span></button>
 </div>
-<aside id="log" aria-label="Build log"><span class="lbl">run.log</span><span id="logLast"></span><span class="legend" id="legend"></span><button type="button" id="logMin" aria-expanded="false">history</button><ol id="logList"></ol></aside>
+<aside id="log" aria-label="Build log"><span class="bay" id="bay" title="agents resting"></span><span class="lbl">run.log</span><span id="logLast"></span><span class="legend" id="legend"></span><button type="button" id="logMin" aria-expanded="false">history</button><ol id="logList"></ol></aside>
 <div id="term" role="dialog" aria-label="mohab terminal"><header><span>mohab@cairo — zsh</span><button type="button" id="termX">esc ✕</button></header><pre id="termTxt"></pre></div>
 
 <script>
@@ -705,7 +714,11 @@ class Agent{
  status(s,thinking){this.stEl.textContent=s;this.stEl.classList.toggle('th',!!thinking);this.lg.textContent=s+(thinking?'…':'');this.el.classList.toggle('thinking',!!thinking)}
  async think(ms,what='thinking'){this.status(what,true);await sleep(ms);this.status('working')}
  set(x,y){this.x=x;this.y=y;this.el.style.transform=`translate(${x}px,${y}px)`}
- moveTo(x,y,dur,carry){const sx=this.x,sy=this.y,dx=x-sx,dy=y-sy,dist=Math.hypot(dx,dy);this.tx=x;this.ty=y;dur=dur??clamp(dist*1.5,750,2100);
+ vx(){return this.fixed?this.x:this.x-scrollX}vy(){return this.fixed?this.y:this.y-scrollY}
+ unfix(){if(!this.fixed)return;this.fixed=false;this.resting=false;this.el.classList.remove('fixed','resting','dim');this.set(this.x+scrollX,this.y+scrollY);bayState()}
+ async rest(){if(this.resting)return;const b=$('#bay').getBoundingClientRect(),i=AG.indexOf(this);const tx=b.left+8+i*27,ty=b.top+4;this.status('heading to rest');
+  const mv=this.moveTo(tx+scrollX,ty+scrollY,1300),my=this.tok;await mv;if(this.tok!==my)return;this.fixed=true;this.resting=true;this.el.classList.add('fixed','resting');this.set(tx,ty);this.status('resting');bayState()}
+ moveTo(x,y,dur,carry){if(this.fixed)this.unfix();const sx=this.x,sy=this.y,dx=x-sx,dy=y-sy,dist=Math.hypot(dx,dy);this.tx=x;this.ty=y;dur=dur??clamp(dist*1.5,750,2100);
   const bend=Math.min(70,dist*.15)*(Math.random()<.5?-1:1),nx=dist?-dy/dist:0,ny=dist?dx/dist:0;const tok=++this.tok;
   return tween(dur,p=>{if(tok!==this.tok)return;const s=Math.sin(p*Math.PI)*bend;this.set(sx+dx*p+nx*s,sy+dy*p+ny*s);carry&&carry(p)})}
  to(el,fx=.5,fy=.5,dur){const r=prect(el);return this.moveTo(r.x+r.w*fx,r.y+r.h*fy,dur)}
@@ -714,6 +727,7 @@ class Agent{
  select(el,label,ms=1500){const r=prect(el),f=this.frame;Object.assign(f.style,{left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px',opacity:1});$('.ft',f).textContent=this.k+' · '+label;clearTimeout(this._f);this._f=setTimeout(()=>f.style.opacity=0,ms)}
 }
 const A={};['scout','writer','builder','ops'].forEach(k=>A[k]=new Agent(k));
+function bayState(){const bay=document.getElementById('bay');if(bay)bay.classList.toggle('full',AG.some(a=>a.resting))}
 const AG=Object.values(A);
 function build(el,agent){if(el.classList.contains('built'))return;el.style.setProperty('--fc',agent?agent.c:'var(--cobalt)');el.classList.add('built','flash');setTimeout(()=>el.classList.remove('flash'),1150)}
 
@@ -780,7 +794,7 @@ async function buildHero(){
  await scoutJob;
  log('ops','hero build complete ✓ scroll on, we\'ll stay ahead of you');
  AG.forEach(a=>{a.lock=false;a.status('idle')});heroDone=true;startIdle();showBuddy();
- if(!fine)AG.forEach((a,i)=>{a.moveTo(innerWidth-58,scrollY+innerHeight*(.18+i*.17),1400).then(()=>a.el.classList.add('dim'))});
+ AG.forEach((a,i)=>setTimeout(()=>{if(!a.lock&&!a.busy)a.rest()},1200+i*350));
 }
 let heroDone=false;
 
@@ -795,28 +809,24 @@ async function buildSection(sec){
  const safety=setTimeout(()=>items.forEach(i=>build(i,ag)),9000);
  await ag.to(items[0],1,0,700);ag.status('building');ag.say('task: build /'+name);
  for(const it of items){const r=it.getBoundingClientRect();if(r.top>innerHeight*1.2){build(it,ag);continue}const rr2=prect(it);await ag.moveTo(rr2.x+rr2.w+10>scrollX+innerWidth-60?rr2.x-24:rr2.x+rr2.w+10,rr2.y+Math.min(20,rr2.h/2),450);ag.click();build(it,ag)}
- clearTimeout(safety);log(ag.k,'/'+name+' live ✓');ag.status('idle');ag.lock=false;ag.busy=false;
+ clearTimeout(safety);log(ag.k,'/'+name+' live ✓');ag.lock=false;ag.busy=false;ag.rest();
 }
 
 /* ---------- idle: slow, spaced out, out of the way ---------- */
 function visibleTargets(){return $$('[data-name]').filter(el=>{if(el.closest('#agents')||reserved.has(el))return false;const r=el.getBoundingClientRect();return r.width>40&&r.top>70&&r.bottom<innerHeight-50&&r.width<innerWidth*.98})}
 function clearOfOthers(a,x,y){return AG.every(o=>o===a||Math.hypot(o.tx-x,o.ty-y)>240&&Math.hypot(o.x-x,o.y-y)>200)}
 function edgePoint(el){const r=prect(el),vx=scrollX,vw=innerWidth;const right=r.x+r.w+12;return right<vx+vw-150?{x:right,y:r.y+rand(4,Math.max(8,Math.min(r.h-10,60)))}:{x:Math.max(vx+12,r.x-26),y:r.y+r.h+8}}
-function startIdle(){if(reduce)return;AG.forEach((a,i)=>setTimeout(()=>idle(a),2500+i*2200));setInterval(dodge,250)}
+function startIdle(){if(reduce)return;AG.forEach((a,i)=>setTimeout(()=>idle(a),12000+i*9000));setInterval(dodge,250)}
 async function idle(a){
- while(true){await sleep(rand(5000,10000));if(a.lock||a.busy||document.hidden||termOpen||moving>=2)continue;
-  a.busy=true;moving++;
-  if(!fine||Math.random()<.35){const vw=innerWidth,left=true;const x=scrollX+(left?rand(18,60):vw-rand(110,150)),y=scrollY+rand(innerHeight*.2,innerHeight*.75);
-   if(clearOfOthers(a,x,y)){a.status('parking');await a.moveTo(x,y);a.el.classList.add('dim');a.status('idle')}}
-  else{const opts=visibleTargets().map(el=>({el,p:edgePoint(el)})).filter(o=>clearOfOthers(a,o.p.x,o.p.y));
-   if(opts.length){const o=pick(opts);reserved.add(o.el);a.el.classList.remove('dim');await a.think(rand(600,1300),'thinking');a.status('inspecting');
-    await a.moveTo(o.p.x,o.p.y);a.click();a.select(o.el,o.el.dataset.name);if(Math.random()<.4)a.say(pick(QUIPS[a.k]));if(Math.random()<.5)log(a.k,'inspected '+o.el.dataset.name);
-    await sleep(1600);reserved.delete(o.el);a.status('idle')}}
-  moving--;a.busy=false}
+ while(true){await sleep(rand(32000,60000));if(!fine||a.lock||a.busy||document.hidden||termOpen||moving>=1||(typeof touring!=='undefined'&&touring))continue;
+  const opts=visibleTargets().map(el=>({el,p:edgePoint(el)})).filter(o=>clearOfOthers(a,o.p.x,o.p.y));if(!opts.length)continue;
+  a.busy=true;moving++;const o=pick(opts);reserved.add(o.el);await a.think(rand(500,900),'waking up');a.status('inspecting');
+  await a.moveTo(o.p.x,o.p.y);a.click();a.select(o.el,o.el.dataset.name);if(Math.random()<.35)a.say(pick(QUIPS[a.k]));if(Math.random()<.5)log(a.k,'inspected '+o.el.dataset.name);
+  await sleep(1600);reserved.delete(o.el);moving--;a.busy=false;await a.rest()}
 }
-function dodge(){if(!ptr.on||termOpen)return;for(const a of AG){if(a.lock||a.dodging)continue;const sx=a.x-scrollX,sy=a.y-scrollY,d=Math.hypot(sx-ptr.x,sy-ptr.y);
+function dodge(){if(!ptr.on||termOpen)return;for(const a of AG){if(a.lock||a.dodging||a.resting)continue;const sx=a.vx(),sy=a.vy(),d=Math.hypot(sx-ptr.x,sy-ptr.y);
  if(d<110){a.dodging=true;const ux=(sx-ptr.x)/(d||1),uy=(sy-ptr.y)/(d||1);const nx=clamp(sx+ux*200,20,innerWidth-140),ny=clamp(sy+uy*160,80,innerHeight-80);a.status('making room');
-  a.moveTo(nx+scrollX,ny+scrollY,800).then(()=>{a.dodging=false;if(!a.busy)a.status('idle')})}}}
+  a.moveTo(nx+scrollX,ny+scrollY,800).then(()=>{a.dodging=false;if(!a.busy&&!a.lock)a.rest()})}}}
 
 /* ---------- hover selection + guest cursor ---------- */
 const sel=$('#sel'),you=$('#you');
@@ -837,7 +847,7 @@ let dark=isDark();setInterval(()=>dark=isDark(),2000);
 const hex2=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
 function drawBg(t){
  bctx.clearRect(0,0,BW,BH);const g=24,ox=(-scrollX)%g,oy=(-scrollY*.5)%g;const base=dark?255:14;
- const src=AG.map(a=>({x:a.x-scrollX,y:a.y-scrollY,c:hex2(a.c)})).filter(s=>s.x>-150&&s.x<BW+150&&s.y>-150&&s.y<BH+150);
+ const src=AG.filter(a=>!a.resting).map(a=>({x:a.vx(),y:a.vy(),c:hex2(a.c)})).filter(s=>s.x>-150&&s.x<BW+150&&s.y>-150&&s.y<BH+150);
  for(let y=oy;y<BH;y+=g)for(let x=ox;x<BW;x+=g){let s=1.5,al=dark?.09:.14,col=null;
   const w=Math.sin(x*.012+t*.0006)*Math.cos(y*.014-t*.0005);s+=w*.5;
   if(ptr.on){const d=Math.hypot(x-ptr.x,y-ptr.y);if(d<160){const k=1-d/160;s+=k*4.5;al+=k*.45}}
@@ -959,6 +969,12 @@ function frame(t){const dt=Math.min(.05,(t-lastT)/1000);lastT=t;
   for(const v of VIS){if(!v.on||!v.W)continue;v.sim.step(reduce?0:dt,v.W,v.H,v.hot);if(!v.sim.trail)v.ctx.clearRect(0,0,v.W,v.H);v.sim.draw(v.ctx,v.W,v.H,t)}
   heroFx()}
  requestAnimationFrame(frame)}
+
+/* ---------- fit the name beside the portrait ---------- */
+function fitName(){const nm=$('#name');nm.style.fontSize='';if(innerWidth<=700)return;const pr=$('#portrait').getBoundingClientRect(),nr=nm.getBoundingClientRect();
+ const ls=[...nm.querySelectorAll('.L')];const w=ls[ls.length-1].getBoundingClientRect().right-nr.left;const avail=pr.left+pr.width*.02-nr.left-14;
+ if(w>avail){const fs=parseFloat(getComputedStyle(nm).fontSize);nm.style.fontSize=Math.max(64,fs*avail/w)+'px'}}
+
 
 /* ---------- hero interaction: name reacts, portrait parallax ---------- */
 const nameEl=$('#name'),pp=$('#pp'),blockEl=$('#block');let pmx=0,pmy=0;
@@ -1086,7 +1102,7 @@ const steps=$$('#steps li'),hand=$('#handoff'),sentBox=$('#sent');
 $('#cform').addEventListener('submit',async e=>{e.preventDefault();hand.classList.remove('on');sentBox.classList.remove('on');steps.forEach(s=>s.className='');steps[3].textContent='prepare handoff';
  const n=$('#cName').value.trim(),m=$('#cMail').value.trim(),t=$('#cMsg').value.trim();
  steps[0].classList.add('on');await sleep(450);
- if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)||t.length<3){steps[0].className='err';steps[0].textContent='validate input: needs a name, a valid email and a message';log('ops','contact run failed at validate');return}
+ const bad=!n?'add your name':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)?'that email looks off':!t?'write a short message':'';if(bad){steps[0].className='err';steps[0].textContent='validate input: '+bad;log('ops','contact run failed at validate');return}
  steps[0].textContent='validate input';
  let sent=false;const send=fetch('/api/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:n,email:m,message:t,company:$('#cCo').value})}).then(r=>r.ok).catch(()=>false);
  for(let i=0;i<steps.length-1;i++){steps[i].classList.add('on');await sleep(450);steps[i].classList.add('ok')}
@@ -1105,7 +1121,7 @@ async function openTerm(){if(termOpen)return;termOpen=true;log('ops','easter egg
  await sleep(600);term.classList.add('on');termTxt.textContent='';
  for(const [c,o] of TERM){if(!termOpen)return;const pre='mohab@cairo ~ % ';for(let i=0;i<=c.length;i++){termTxt.textContent=termTxt.textContent.replace(/[^\n]*$/,pre+c.slice(0,i));await sleep(28)}termTxt.textContent+='\n'+o+'\n';await sleep(260)}
  termTxt.textContent+='mohab@cairo ~ % ';}
-function closeTerm(){termOpen=false;term.classList.remove('on');AG.forEach(a=>{a.lock=false;a.status('idle')})}
+function closeTerm(){termOpen=false;term.classList.remove('on');AG.forEach((a,i)=>{a.lock=false;setTimeout(()=>a.rest(),i*250)})}
 $('#termX').addEventListener('click',closeTerm);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&termOpen)return closeTerm();const t=e.target;if(t.matches&&t.matches('input,textarea'))return;if(e.key.length!==1)return;buf=(buf+e.key.toLowerCase()).slice(-5);if(buf==='mohab')openTerm()});
 
@@ -1134,7 +1150,7 @@ async function runBoot(){
 requestAnimationFrame(frame);
 if(reduce||root.classList.contains('safe')){boot.remove();booted=true;$$('[data-b],h2').forEach(e=>e.classList.add('built'));letters.forEach(l=>l.style.opacity=1);$('#block').style.transform='none';photo.style.clipPath='none';portrait.classList.add('done','notes');heroDone=true;logEl.classList.add('on');buddy.classList.add('on');log('ops','reduced motion: built everything instantly')}
 else{addEventListener('keydown',skipK);boot.addEventListener('click',finishBoot);runBoot()}
-addEventListener('resize',()=>{if(portrait.classList.contains('done'))visionLayer();if(away&&!touring){hush();dock()}});
+addEventListener('resize',()=>{AG.forEach((a,i)=>{if(a.resting){const b=$('#bay').getBoundingClientRect();a.set(b.left+8+i*27,b.top+4)}});if(portrait.classList.contains('done'))visionLayer();if(away&&!touring){hush();dock()}});
 }
 </script>
 </body>
