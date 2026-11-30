@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mohab Badawy</title>
+<title>Mohab Badawy · Freelance AI &amp; Automation Engineer in Cairo</title>
+<meta name="description" content="Mohab Badawy builds AI agents, workflow automations and custom software for businesses in Egypt, the Gulf and beyond. Co-founder of Solven. Hire him for your next project.">
+<link rel="canonical" href="https://mohabbadawy.dev/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://mohabbadawy.dev/"><meta property="og:site_name" content="Mohab Badawy">
+<meta property="og:title" content="Mohab Badawy · AI agents, automation &amp; software"><meta property="og:description" content="I build AI agents, automations and software that take the busywork off your team.">
+<meta property="og:image" content="https://mohabbadawy.dev/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mohabbadawy.dev/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohab Badawy","alternateName":"Mohab Ayman Badawy","url":"https://mohabbadawy.dev/","jobTitle":"Freelance AI & Automation Engineer","worksFor":{"@type":"Organization","name":"Solven","url":"https://solvenhq.com"},"address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"sameAs":["https://linkedin.com/in/mohab-badawy-auc","https://github.com/mohabbadawy1"]}</script>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0B0B0D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -816,7 +823,7 @@ async function buildSection(sec){
 function visibleTargets(){return $$('[data-name]').filter(el=>{if(el.closest('#agents')||reserved.has(el))return false;const r=el.getBoundingClientRect();return r.width>40&&r.top>70&&r.bottom<innerHeight-50&&r.width<innerWidth*.98})}
 function clearOfOthers(a,x,y){return AG.every(o=>o===a||Math.hypot(o.tx-x,o.ty-y)>240&&Math.hypot(o.x-x,o.y-y)>200)}
 function edgePoint(el){const r=prect(el),vx=scrollX,vw=innerWidth;const right=r.x+r.w+12;return right<vx+vw-150?{x:right,y:r.y+rand(4,Math.max(8,Math.min(r.h-10,60)))}:{x:Math.max(vx+12,r.x-26),y:r.y+r.h+8}}
-function startIdle(){if(reduce)return;AG.forEach((a,i)=>setTimeout(()=>idle(a),12000+i*9000));setInterval(dodge,250)}
+function startIdle(){if(reduce)return;setInterval(dodge,250)}
 async function idle(a){
  while(true){await sleep(rand(32000,60000));if(!fine||a.lock||a.busy||document.hidden||termOpen||moving>=1||(typeof touring!=='undefined'&&touring))continue;
   const opts=visibleTargets().map(el=>({el,p:edgePoint(el)})).filter(o=>clearOfOthers(a,o.p.x,o.p.y));if(!opts.length)continue;
