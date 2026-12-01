@@ -109,7 +109,7 @@ h2 em{font-style:normal;color:var(--ac)}
 
 /* hero */
 .hero{min-height:100svh;display:flex;align-items:center;padding:110px 0 70px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(30px,5vw,80px);align-items:center;width:100%}
+.hero .heroGrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(30px,5vw,80px);align-items:center;width:100%}
 .status{font:500 13px/1 var(--mono);color:var(--mute);display:flex;align-items:center;gap:10px;margin-bottom:28px}
 .status i{width:8px;height:8px;border-radius:50%;background:#18B26B;animation:pulse 2.2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(24,178,107,.55)}70%{box-shadow:0 0 0 9px rgba(24,178,107,0)}100%{box-shadow:0 0 0 0 rgba(24,178,107,0)}}
@@ -134,7 +134,7 @@ h1 .hi{font:600 .38em/1 var(--hand);letter-spacing:0;color:var(--ac);display:inl
 .me img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom}
 .me .lbl{position:absolute;left:-6%;bottom:12%;font:600 26px/1 var(--hand);color:var(--fg);transform:rotate(-5deg);background:var(--bg);padding:6px 10px 8px}
 .me .pin{position:absolute;left:calc(-1 * clamp(30px,5vw,60px));bottom:30%;width:clamp(30px,5vw,60px);height:2px;background:var(--ac)}
-@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.me{justify-self:start;max-width:300px;order:-1}.me .pin{display:none}}
+@media (max-width:860px){.hero .heroGrid{grid-template-columns:1fr}.status span{display:none}.hero .me{order:2;max-width:280px;justify-self:start}.me{justify-self:start;max-width:300px;order:-1}.me .pin{display:none}}
 
 /* FIG 1: traffic light board */
 .board{background:#0A2016;border:1px solid rgba(224,160,74,.35);position:relative;padding:22px;display:grid;grid-template-columns:auto 1fr;gap:26px;color:#E9F1EA;overflow:hidden}
@@ -354,6 +354,59 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media (max-width:560px){.bot .txt{display:none}.bot{padding:6px}}
 :focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv,.js h1 .ln>span{opacity:1;transform:none}}
+
+/* ===== elevated layer ===== */
+.vig{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,color-mix(in srgb,var(--bg) 85%,#000 15%) 100%);opacity:.9}
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:60;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(3) infinite}
+@keyframes grain{33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}}
+.hero{flex-direction:column;align-items:stretch;justify-content:center;gap:clamp(30px,3.5vw,52px);padding:96px 0 40px;min-height:100svh}
+.hero h1{font-size:clamp(54px,7.6vw,118px)}
+.hero .me{max-width:390px}
+.role{margin:20px 0 12px!important}
+.hero .lead{margin-bottom:24px!important}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(30px,5vw,80px);align-items:center;width:100%}
+.status span{color:var(--mute)}
+.role{font-size:clamp(22px,2.3vw,30px);line-height:1.2;letter-spacing:-.025em;font-weight:620;margin:26px 0 14px;max-width:24ch}
+.role span{display:block;font-weight:400;color:var(--mute)}
+.hero .lead{font-size:clamp(16px,1.3vw,18px);color:var(--mute);max-width:52ch;margin:0 0 30px;line-height:1.6}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta .btn{min-width:0;gap:18px}
+.btn.ghost{border-color:transparent;padding-left:4px}
+.btn.ghost:hover{background:transparent;color:var(--ac);border-color:transparent}
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--fg);width:100%}
+.proof div{padding:22px 18px 4px 0;display:flex;flex-direction:column;gap:8px;border-right:1px solid var(--line);padding-left:18px}
+.proof div:first-child{padding-left:0}.proof div:last-child{border-right:0}
+.proof b{font:720 clamp(34px,4vw,56px)/1 var(--sans);letter-spacing:-.055em}
+.proof div:nth-child(2) b{color:#18A35F}
+.proof span{font:500 12px/1.45 var(--mono);color:var(--mute)}
+@media (max-width:860px){.heroGrid{grid-template-columns:1fr}.status span{display:none}.hero .me{order:2;max-width:280px;justify-self:start}.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.proof div:nth-child(2){border-right:0}.proof div:nth-child(3){padding-left:0}.proof div{padding-bottom:18px;border-bottom:1px solid var(--line)}}
+.ch-h{position:relative}
+.bignum{position:absolute;right:-2vw;top:-.18em;font:800 clamp(160px,26vw,380px)/1 var(--sans);letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ac) 45%,transparent);pointer-events:none;z-index:-1;opacity:.6;transform:translateX(min(0px,0px))}
+.ch-h{max-width:none}
+.ch-h>*:not(.bignum){max-width:900px}
+.handoff{font:500 11.5px/1 var(--mono);color:var(--mute);letter-spacing:.04em}
+h2{font-size:clamp(46px,7vw,104px)}
+.stamps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.stamp{font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border:1.5px solid color-mix(in srgb,var(--fg) 35%,transparent);color:var(--mute)}
+.stamp.f{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.txt h3{font-size:clamp(30px,3.2vw,46px);letter-spacing:-.045em;line-height:1;margin-bottom:10px}
+.outcome{font-size:clamp(18px,1.6vw,21px)!important;line-height:1.35!important;color:var(--fg)!important;font-weight:520;letter-spacing:-.015em;margin:0 0 12px!important;max-width:30ch!important}
+.txt .meta{margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;gap:4px;padding-right:2px}
+.rail::before{content:'';position:absolute;right:6px;top:10px;bottom:10px;width:1.5px;background:var(--line)}
+.rail-fill{position:absolute;right:6px;top:10px;bottom:10px;width:1.5px;background:var(--ac);transform-origin:top;transform:scaleY(0)}
+.rail a{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:12px;text-decoration:none;height:28px;font:500 11.5px/1 var(--mono);color:var(--mute)}
+.rail a i{width:13px;height:13px;border:1.5px solid var(--fg);background:var(--bg);position:relative;z-index:1;transition:background .3s,transform .3s,border-color .3s}
+.rail a span{order:-1;opacity:0;transform:translateX(6px);transition:opacity .3s,transform .3s;white-space:nowrap;background:color-mix(in srgb,var(--bg) 85%,transparent);padding:4px 6px}
+.rail a:hover span,.rail a.on span{opacity:1;transform:none}
+.rail a.on{color:var(--fg)}
+.rail a.on i{background:var(--ac);border-color:var(--ac);transform:scale(1.15)}
+@media (max-width:1180px){.rail{display:none}}
+@media (min-width:1181px){.chap{display:none}.wrap{padding-right:clamp(90px,8vw,130px)}}
+.plate{background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(2px)}
+.solven h3{font-size:clamp(34px,4vw,56px)}
+.rec .tl{border-top-width:2px}
+.job h4{font-size:20px}
 </style>
 </head>
 <body>
@@ -368,35 +421,51 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  <a class="nb solid hire" href="/hire">Hire me<span> for a project</span> →</a>
 </div></nav>
 
+<nav class="rail" id="rail" aria-label="Chapters">
+ <a href="#top" data-i="0"><i></i><span>Start</span></a>
+ <a href="#silicon" data-i="1"><i></i><span>01 Silicon</span></a>
+ <a href="#cloud" data-i="2"><i></i><span>02 Networks &amp; cloud</span></a>
+ <a href="#agents" data-i="3"><i></i><span>03 AI &amp; automation</span></a>
+ <a href="#people" data-i="4"><i></i><span>04 Products</span></a>
+ <a href="#record" data-i="5"><i></i><span>05 The record</span></a>
+ <a href="#contact" data-i="6"><i></i><span>06 Say hi</span></a>
+ <b class="rail-fill" id="railFill"></b>
+</nav>
+<div class="vig" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
 <main id="top">
 <div id="spine" aria-hidden="true"></div>
 
 <!-- 00 SOURCE -->
-<section class="ch hero" data-ch="0" data-bg="#F1EEE7" data-fg="#141414" data-ac="#2B59FF" data-name="Source"><div class="wrap" id="heroWrap">
- <div>
-  <div class="status rv"><i></i>Open to summer 2027 internships</div>
+<section class="ch hero" data-ch="0" data-bg="#F1EEE7" data-fg="#141414" data-ac="#2B59FF" data-name="Source">
+<div class="wrap heroGrid" id="heroWrap">
+ <div class="hl">
+  <div class="status rv"><i></i>Open to summer 2027 internships <span>· Cairo, Egypt</span></div>
   <h1><span class="ln"><span><span class="hi">hi, I'm</span>Mohab</span></span><span class="ln"><span style="--d:.1s">Badawy.</span></span></h1>
-  <p class="lead rv" style="--d:.3s">I'm an electronics engineer who can't stay in one layer. I've programmed microcontrollers, designed networks, deployed to the cloud and built AI agents, and I like it most when they all connect.</p>
-  <div class="route rv" style="--d:.4s">
-   <a href="#silicon" style="--c:#E0A04A"><b></b>01 Silicon</a>
-   <a href="#cloud" style="--c:#5AB4FF"><b></b>02 Networks &amp; cloud</a>
-   <a href="#agents" style="--c:#19C7B4"><b></b>03 AI &amp; automation</a>
-   <a href="#people" style="--c:#F0336F"><b></b>04 Products</a>
-   <a href="#record" style="--c:#2B59FF"><b></b>05 The record</a>
-   <a href="#contact" style="--c:#141414"><b></b>06 Say hi</a>
+  <p class="role rv" style="--d:.25s">Electronics &amp; Communications Engineer <span>working across hardware, cloud and AI automation.</span></p>
+  <p class="lead rv" style="--d:.32s">ECE junior at AUC. I've programmed microcontrollers, designed enterprise networks, shipped to the cloud and built multi-agent AI, and I co-founded a venture with a client platform live in production.</p>
+  <div class="cta rv" style="--d:.4s">
+   <a class="btn solid" href="/cv.pdf" download="Mohab_Badawy_CV.pdf">Download CV <span>↓</span></a>
+   <a class="btn" href="mailto:mohab.badawy12@gmail.com">Email me <span>↗</span></a>
+   <a class="btn ghost" href="#silicon">Follow the signal <span>↓</span></a>
   </div>
-  <div class="facts rv" style="--d:.5s"><span><b>AUC</b> Electronics &amp; Comms Eng · '28</span><span>GPA <b>3.72</b> · Dean's List</span><span>Cairo · grew up in Kuwait</span></div>
  </div>
  <figure class="me rv" style="--d:.15s;margin:0" data-node>
   <div class="sq1"></div><div class="blk"></div><div class="sq2"></div>
   <img src="data:image/webp;base64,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" alt="Mohab Badawy in a black blazer and white shirt, smiling" width="640" height="644">
-  <span class="lbl">that's me ↓ follow the signal</span>
+  <span class="lbl">that's me ↓</span>
  </figure>
-</div></section>
+</div>
+<div class="wrap"><div class="proof rv" style="--d:.5s">
+ <div><b>3.72</b><span>GPA at AUC<br>Dean's List every semester</span></div>
+ <div><b>Live</b><span>client platform<br>running in production</span></div>
+ <div><b>171</b><span>automated tests behind<br>my Control Engine</span></div>
+ <div><b>AZ-900</b><span>Microsoft Azure<br>certified</span></div>
+</div></div>
+</section>
 
 <!-- 01 SILICON -->
 <section class="ch" id="silicon" data-ch="1" data-bg="#0C241A" data-fg="#E9F1EA" data-ac="#E0A04A" data-name="Silicon"><div class="wrap">
- <div class="ch-h">
+ <div class="ch-h"><span class="bignum" aria-hidden="true">01</span><div class="handoff rv">↳ signal handoff · source → copper</div>
   <div class="tag rv">01 · Silicon</div>
   <h2 class="rv">It starts on a <em>circuit board.</em></h2>
   <p class="intro rv">My degree is Electronics and Communications Engineering, so the signal begins where electrons do: <b>microcontrollers, logic gates and state machines</b>. This is the layer that taught me to think in systems.</p>
@@ -418,7 +487,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
    </div>
   </div>
   <div class="txt rv">
-   <h3>Traffic light controller</h3>
+   <div class="stamps"><span class="stamp f">Featured</span><span class="stamp">Embedded C</span></div><h3>Traffic light controller</h3><p class="outcome">A real state machine on real silicon.</p>
    <div class="meta">Embedded systems · C · PIC16F877A · MPLAB X · UART</div>
    <p>I programmed a PIC16F877A microcontroller in C to run a traffic-light <b>state machine</b>, with a push-button pedestrian crossing, a <b>7-segment countdown</b> and the state streamed over <b>UART</b>.</p>
    <p>The board on the left runs the same logic. Press the button.</p>
@@ -428,7 +497,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
  <div class="row flip">
   <div class="txt rv">
-   <h3>Digital logic, gate by gate</h3>
+   <div class="stamps"><span class="stamp">Coursework</span></div><h3>Digital logic, gate by gate</h3><p class="outcome">Arithmetic, built from gates up.</p>
    <div class="meta">Coursework · Verilog · ModelSim</div>
    <p>I designed <b>full adder circuits in Verilog</b> and simulated and verified them in ModelSim. It's the smallest unit of arithmetic in every processor, and the first time hardware felt like code.</p>
    <span class="note">click A, B and Cin →</span>
@@ -461,7 +530,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <!-- 02 NETWORKS & CLOUD -->
 <section class="ch" id="cloud" data-ch="2" data-bg="#0A1330" data-fg="#E8EEFF" data-ac="#5AB4FF" data-name="Networks & cloud"><div class="wrap">
- <div class="ch-h">
+ <div class="ch-h"><span class="bignum" aria-hidden="true">02</span><div class="handoff rv">↳ signal handoff · copper → packets</div>
   <div class="tag rv">02 · Networks &amp; cloud</div>
   <h2 class="rv">Then it leaves the board and <em>hits the network.</em></h2>
   <p class="intro rv">A signal is only useful once it can travel. At Dubizzle I worked on the network and security side of a real company, and today every project I build ends up <b>deployed and running in the cloud</b>.</p>
@@ -497,7 +566,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
    <div class="fig" style="margin:12px 0 0"><span style="color:#5AB4FF">■ VLAN 10 · staff</span><span style="color:#E0A04A">■ VLAN 20 · guest</span></div>
   </div>
   <div class="txt rv">
-   <h3>IT intern, Dubizzle</h3>
+   <div class="stamps"><span class="stamp f">Internship</span><span class="stamp">Networking &amp; security</span></div><h3>IT intern, Dubizzle</h3><p class="outcome">Enterprise networks, designed and secured.</p>
    <div class="meta">Jul 2026 · Networking &amp; security</div>
    <ul>
     <li>Designed physical and logical topologies for an enterprise network: <b>redundant core switches</b>, firewalls, edge routers, access switches, APs, <b>VLAN segmentation</b> and out-of-band management.</li>
@@ -510,7 +579,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
  <div class="row flip">
   <div class="txt rv">
-   <h3>Shipping to the cloud</h3>
+   <div class="stamps"><span class="stamp">Certified</span></div><h3>Shipping to the cloud</h3><p class="outcome">Everything I build actually runs somewhere.</p>
    <div class="meta">Azure · AWS · Docker · Vercel · Render · CI</div>
    <p>I deploy and run my own work: <b>Next.js apps on Vercel</b>, an always-on Render service powering a client's public site and a separate staff dashboard, custom domains and DNS, and <b>Docker</b> sandboxes with CI on GitHub Actions.</p>
    <div class="certs">
@@ -527,7 +596,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <!-- 03 AI & AUTOMATION -->
 <section class="ch" id="agents" data-ch="3" data-bg="#0B0B0D" data-fg="#EDEDE9" data-ac="#19C7B4" data-name="AI & automation"><div class="wrap">
- <div class="ch-h">
+ <div class="ch-h"><span class="bignum" aria-hidden="true">03</span><div class="handoff rv">↳ signal handoff · packets → agents</div>
   <div class="tag rv">03 · AI &amp; automation</div>
   <h2 class="rv">In the cloud, <em>agents pick it up.</em></h2>
   <p class="intro rv">This is the layer I spend most of my time in: <b>multi-agent systems and automation</b> that take a messy, repetitive job and run it reliably, with a human in the loop where it matters.</p>
@@ -545,7 +614,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
    <div class="pbar"><i id="pbar"></i></div>
   </div>
   <div class="txt rv">
-   <h3>CodeSentinel</h3>
+   <div class="stamps"><span class="stamp f">Featured</span><span class="stamp">Open source</span></div><h3>CodeSentinel</h3><p class="outcome">Finds, fixes and proves security fixes, on its own.</p>
    <div class="meta">Python · CrewAI · LangChain · FastAPI · React · Docker</div>
    <p>An autonomous <b>3-agent security pipeline</b>. It scans a GitHub repository, finds vulnerabilities with Bandit and AST parsing plus CVE research, refactors the insecure code, <b>proves each fix in an isolated Docker sandbox</b> and opens the pull request itself.</p>
    <a class="go" href="https://github.com/mohabbadawy1/CodeSentinel" target="_blank" rel="noopener">View on GitHub ↗</a><br>
@@ -555,7 +624,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
  <div class="row flip">
   <div class="txt rv">
-   <h3>Operational Control Engine</h3>
+   <div class="stamps"><span class="stamp">171 tests</span><span class="stamp">Live demo</span></div><h3>Operational Control Engine</h3><p class="outcome">Every issue routed to the right place, with an audit trail.</p>
    <div class="meta">Python · FastAPI · SQLite · REST · n8n</div>
    <p>An exception-management service: every operational issue gets routed to <b>auto-resolution, human approval or escalation</b>. Persistent queues, retries, idempotent (duplicate-safe) execution and a full audit trail, verified by a <b>171-test suite</b>.</p>
    <p>I also designed a <b>multi-agent architecture</b> where role-specific agents (IT, finance…) share one coordination layer instead of one agent doing everything.</p>
@@ -576,7 +645,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <!-- 04 PRODUCTS -->
 <section class="ch" id="people" data-ch="4" data-bg="#F3EEE6" data-fg="#161412" data-ac="#E5326B" data-name="Products"><div class="wrap">
- <div class="ch-h">
+ <div class="ch-h"><span class="bignum" aria-hidden="true">04</span><div class="handoff rv">↳ signal handoff · agents → screens</div>
   <div class="tag rv">04 · Products</div>
   <h2 class="rv">And it ends on <em>someone's screen.</em></h2>
   <p class="intro rv">None of it matters until a real person uses it. These are things I've shipped that <b>people actually log into</b>.</p>
@@ -594,7 +663,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
    </div>
   </div>
   <div class="txt rv">
-   <h3>Booking platform for a clinic</h3>
+   <div class="stamps"><span class="stamp f">Featured</span><span class="stamp">Live in production</span></div><h3>Booking platform for a clinic</h3><p class="outcome">Real patients book through it.</p>
    <div class="meta">Client work · public site + private staff dashboard · Render</div>
    <p>A <b>booking website and a private staff dashboard</b> for a pediatric and lactation practice, live in production on its own domain with the dashboard on a separate subdomain. I also built a <b>WhatsApp booking assistant</b> for the next phase.</p>
    <a class="go" href="https://dralaahussien.com" target="_blank" rel="noopener">dralaahussien.com ↗</a><br>
@@ -604,7 +673,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
  <div class="row flip">
   <div class="txt rv">
-   <h3>Nudge</h3>
+   <div class="stamps"><span class="stamp">Co-founder</span><span class="stamp">Live beta</span></div><h3>Nudge</h3><p class="outcome">Tells students what to study next.</p>
    <div class="meta">Co-founder · Next.js · TypeScript · FastAPI · Supabase · Claude API</div>
    <p>A study-planning web app that tells university students <b>what to study next</b>. I built the Canvas LMS sync with Fernet-encrypted tokens, an SSRF guard, rate limiting and 50+ test files. We pitched it at AUC's startup competition.</p>
    <a class="go" href="https://studynudge.app" target="_blank" rel="noopener">studynudge.app ↗</a>
@@ -637,7 +706,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <!-- 05 RECORD -->
 <section class="ch" id="record" data-ch="5" data-bg="#F7F6F2" data-fg="#121212" data-ac="#2B59FF" data-name="The record"><div class="wrap">
- <div class="ch-h">
+ <div class="ch-h"><span class="bignum" aria-hidden="true">05</span><div class="handoff rv">↳ signal handoff · screens → paper</div>
   <div class="tag rv">05 · The record</div>
   <h2 class="rv">The short version, <em>for your files.</em></h2>
  </div>
@@ -712,7 +781,7 @@ const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&
 function setCh(i){if(i===cur)return;cur=i;const c=chs[i],b=document.body.style;
  b.setProperty('--bg',c.dataset.bg);b.setProperty('--fg',c.dataset.fg);b.setProperty('--ac',c.dataset.ac);
  $('#chapN').textContent=String(i).padStart(2,'0');$('#chapT').textContent=c.dataset.name;
- document.querySelector('meta[name=theme-color]').content=c.dataset.bg}
+ document.querySelector('meta[name=theme-color]').content=c.dataset.bg;$$('#rail a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i))}
 function pickCh(){const y=innerHeight*.5;let k=0;chs.forEach((c,i)=>{if(c.getBoundingClientRect().top<y)k=i});setCh(k)}
 
 /* signal spine */
@@ -738,34 +807,109 @@ function drawSpine(){const mainTop=$('main').getBoundingClientRect().top+scrollY
  nodes.forEach(n=>{const on=hy>n.y;n.s.classList.toggle('on',on);n.v.classList.toggle('on',on)});
  $('#head').classList.toggle('on',scrollY>innerHeight*.35&&hy<parseFloat(spine.style.height))}
 
-/* world canvas: one background per chapter, cross-faded */
-const cv=$('#world'),cx=cv.getContext('2d');let W=0,H=0,dpr=1,pcb=null,netN=[],flows=[];
+/* world canvas: each chapter has its own ground, cross-faded as you scroll */
+const cv=$('#world'),cx=cv.getContext('2d');let W=0,H=0,dpr=1,T=0;
 const wts=[0,0,0,0,0,0,0];
-function size(){dpr=Math.min(devicePixelRatio||1,1.6);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
- pcb=document.createElement('canvas');pcb.width=W*dpr;pcb.height=(H*2)*dpr;const p=pcb.getContext('2d');p.scale(dpr,dpr);p.strokeStyle='#E0A04A';p.fillStyle='#E0A04A';p.lineWidth=1.3;
- const g=24;for(let k=0;k<Math.round(W*H/9000);k++){let x=Math.round(Math.random()*W/g)*g,y=Math.round(Math.random()*H*2/g)*g;p.beginPath();p.moveTo(x,y);
-  for(let s=0;s<3+Math.random()*4;s++){const dir=[[1,0],[0,1],[1,1],[-1,1],[0,-1]][Math.floor(Math.random()*5)],l=g*(1+Math.floor(Math.random()*4));x+=dir[0]*l;y+=dir[1]*l;p.lineTo(x,y)}p.stroke();p.beginPath();p.arc(x,y,3,0,7);p.stroke()}
- for(let k=0;k<40;k++){const x=Math.random()*W,y=Math.random()*H*2;p.strokeRect(x,y,22,12)}
- netN=Array.from({length:Math.round(W*H/38000)},()=>({x:Math.random()*W,y:Math.random()*H}));
- netN.forEach(n=>{n.l=netN.map((m,i)=>[i,(m.x-n.x)**2+(m.y-n.y)**2]).sort((a,b)=>a[1]-b[1]).slice(1,3).map(a=>a[0])});
- flows=Array.from({length:9},(_,i)=>({y:H*(i+.5)/9,a:20+Math.random()*40,f:.002+Math.random()*.003,ph:Math.random()*6}));
+const R=(a,b)=>a+Math.random()*(b-a),RI=(a,b)=>Math.floor(R(a,b+1));
+let pcbTile=null,pcbTraces=[],pcbPulses=[],net=[],netPk=[],graph=null,gPulse=[];
+
+function buildPCB(){
+ const TH=Math.round(H*2),c=document.createElement('canvas');c.width=W*dpr;c.height=TH*dpr;const p=c.getContext('2d');p.scale(dpr,dpr);
+ pcbTraces=[];
+ const COP='#E0A04A',SILK='#E9F1EA';
+ const wrapDraw=fn=>{for(const dy of [-TH,0,TH]){p.save();p.translate(0,dy);fn();p.restore()}};
+ // copper pours (very faint)
+ for(let k=0;k<5;k++){const x=R(0,W),y=R(0,TH),w=R(120,300),h=R(80,200);wrapDraw(()=>{p.fillStyle='rgba(224,160,74,.035)';p.fillRect(x,y,w,h)})}
+ // buses of parallel traces with 45° bends
+ const nb=Math.round(W*TH/70000);
+ for(let b=0;b<nb;b++){
+  const n=RI(3,7),sp=9,x0=R(-100,W),y0=R(0,TH),L1=R(60,260),D=R(30,120),L2=R(60,300),sx=Math.random()<.5?1:-1,sy=Math.random()<.5?1:-1;
+  const xh=x0+L1*sx,c0=xh-y0;
+  for(let k=0;k<n;k++){
+   const yk=y0+k*sp*sy,ck=c0-k*sp*Math.SQRT2;
+   const xa=x0+ (L1-k*sp*(Math.SQRT2-1))*sx, ya=yk;
+   const xv=xa+(D)*sx, yv=ya+D*sy;
+   const pts=[[x0,yk],[xa,ya],[xv,yv],[xv,yv+L2*sy]];
+   wrapDraw(()=>{p.strokeStyle=COP;p.globalAlpha=.55;p.lineWidth=1.6;p.beginPath();pts.forEach((q,i)=>i?p.lineTo(q[0],q[1]):p.moveTo(q[0],q[1]));p.stroke();
+    p.globalAlpha=.8;p.fillStyle='#0C241A';[pts[0],pts[3]].forEach(q=>{p.beginPath();p.arc(q[0],q[1],3.6,0,7);p.fill();p.stroke()})});
+   pcbTraces.push(pts);
+  }
+ }
+ // ICs, passives, silkscreen
+ const ni=Math.round(W*TH/160000);
+ for(let k=0;k<ni;k++){const x=R(20,W-120),y=R(0,TH),w=RI(4,9)*12,h=RI(3,5)*10,lab='U'+RI(1,24);
+  wrapDraw(()=>{p.globalAlpha=.5;p.fillStyle='#0a1a12';p.fillRect(x,y,w,h);p.strokeStyle=SILK;p.globalAlpha=.22;p.lineWidth=1;p.strokeRect(x-4,y-4,w+8,h+8);
+   p.fillStyle=COP;p.globalAlpha=.6;for(let i=6;i<w-3;i+=8){p.fillRect(x+i,y-7,3,6);p.fillRect(x+i,y+h+1,3,6)}
+   p.fillStyle=SILK;p.globalAlpha=.3;p.font='600 9px Geist Mono,monospace';p.fillText(lab,x,y-12);p.beginPath();p.arc(x+6,y+6,2,0,7);p.fill()})}
+ for(let k=0;k<ni*3;k++){const x=R(0,W),y=R(0,TH),v=Math.random()<.5,lab=(Math.random()<.5?'R':'C')+RI(1,64);
+  wrapDraw(()=>{p.globalAlpha=.45;p.fillStyle=COP;if(v){p.fillRect(x,y,5,5);p.fillRect(x,y+11,5,5)}else{p.fillRect(x,y,5,5);p.fillRect(x+11,y,5,5)}
+   p.globalAlpha=.2;p.strokeStyle=SILK;p.strokeRect(x-2,y-2,v?9:20,v?20:9);p.fillStyle=SILK;p.font='500 8px Geist Mono,monospace';p.fillText(lab,x+(v?10:0),y+(v?10:-5))})}
+ // vias field
+ for(let k=0;k<W*TH/9000;k++){const x=R(0,W),y=R(0,TH);wrapDraw(()=>{p.globalAlpha=.35;p.strokeStyle=COP;p.lineWidth=1;p.beginPath();p.arc(x,y,2.2,0,7);p.stroke()})}
+ pcbTile={c,TH};
 }
-let pk=[];
-function frame(t){
- const target=[0,0,0,0,0,0,0];const y=innerHeight*.5;
- chs.forEach((c,i)=>{const r=c.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){const ov=(Math.min(r.bottom,innerHeight)-Math.max(r.top,0))/innerHeight;target[i]=Math.max(0,Math.min(1,ov*1.4))}});
+function plen(pts){let L=0;for(let i=1;i<pts.length;i++)L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);return L}
+function pat(pts,d){for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);if(d<=l){const t=d/l;return[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*t,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*t]}d-=l}return pts[pts.length-1]}
+
+function buildNet(){net=[];[[.12,1.2,.25],[.28,1.8,.45],[.5,2.6,.8]].forEach(([par,sz,al],li)=>{
+  const TH=H*1.4,nodes=Array.from({length:Math.round(W*TH/(li===2?60000:30000))},()=>({x:R(0,W),y:R(0,TH),vx:R(-.08,.08),vy:R(-.05,.05)}));
+  nodes.forEach(n=>{n.l=nodes.map((m,i)=>[i,(m.x-n.x)**2+(m.y-n.y)**2]).sort((a,b)=>a[1]-b[1]).slice(1,3).map(a=>a[0])});
+  net.push({par,sz,al,TH,nodes})})}
+function buildGraph(){const cols=6,rows=5,nodes=[],links=[];
+ for(let c=0;c<cols;c++)for(let r=0;r<rows;r++)nodes.push({c,r,x:(c+.5)/cols*W+R(-40,40),y:(r+.5)/rows*H*1.3+R(-50,50),k:Math.random()<.25});
+ nodes.forEach(n=>{if(n.c<cols-1){const nx=nodes.filter(m=>m.c===n.c+1);for(let j=0;j<RI(1,2);j++)links.push([n,nx[RI(0,nx.length-1)]])}});
+ graph={nodes,links,TH:H*1.3};gPulse=[]}
+
+function size(){dpr=Math.min(devicePixelRatio||1,1.6);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);buildPCB();buildNet();buildGraph()}
+
+function bez(a,b,t){const mx=(a.x+b.x)/2,u=1-t;const x=u*u*u*a.x+3*u*u*t*mx+3*u*t*t*mx+t*t*t*b.x,y=u*u*u*a.y+3*u*u*t*a.y+3*u*t*t*b.y+t*t*t*b.y;return[x,y]}
+const mod=(a,b)=>((a%b)+b)%b;
+
+function frame(t){T=t;
+ const target=[0,0,0,0,0,0,0];
+ chs.forEach((c,i)=>{const r=c.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){const ov=(Math.min(r.bottom,innerHeight)-Math.max(r.top,0))/innerHeight;target[i]=Math.max(0,Math.min(1,ov*1.5))}});
  for(let i=0;i<7;i++)wts[i]+=(target[i]-wts[i])*.08;
  cx.clearRect(0,0,W,H);
- if(wts[1]>.01){cx.globalAlpha=wts[1]*.2;const off=(scrollY*.25)%(H);cx.drawImage(pcb,0,-off*dpr,pcb.width,pcb.height,0,0,W,H*2)}
- if(wts[2]>.01){cx.globalAlpha=wts[2]*.35;cx.strokeStyle='#5AB4FF';cx.lineWidth=1;cx.beginPath();netN.forEach(n=>n.l.forEach(j=>{cx.moveTo(n.x,n.y);cx.lineTo(netN[j].x,netN[j].y)}));cx.stroke();
-  cx.fillStyle='#5AB4FF';netN.forEach(n=>{cx.fillRect(n.x-2,n.y-2,4,4)});
-  if(!reduce&&Math.random()<.25){const a=netN[Math.floor(Math.random()*netN.length)];pk.push({a,b:netN[a.l[0]],p:0})}
-  cx.globalAlpha=wts[2]*.9;pk.forEach(q=>{q.p+=.012;cx.fillRect(q.a.x+(q.b.x-q.a.x)*q.p-2,q.a.y+(q.b.y-q.a.y)*q.p-2,4,4)});pk=pk.filter(q=>q.p<1)}
- if(wts[3]>.01){cx.globalAlpha=wts[3]*.28;cx.strokeStyle='#19C7B4';cx.lineWidth=1;cx.setLineDash([6,10]);cx.lineDashOffset=reduce?0:-t*.03;
-  flows.forEach(f=>{cx.beginPath();for(let x=0;x<=W;x+=16){const yy=f.y+Math.sin(x*f.f+f.ph+t*.0003)*f.a;x?cx.lineTo(x,yy):cx.moveTo(x,yy)}cx.stroke()});cx.setLineDash([])}
- if(wts[4]>.01||wts[5]>.01||wts[0]>.01){cx.globalAlpha=Math.max(wts[0],wts[4],wts[5])*.5;cx.fillStyle='rgba(20,20,20,.18)';const g=28,o=scrollY%g;for(let x=g;x<W;x+=g)for(let yy=-o;yy<H;yy+=g)cx.fillRect(x,yy,1.2,1.2)}
- cx.globalAlpha=1;
- requestAnimationFrame(frame)}
+ // paper chapters: drafting grid
+ const paper=Math.max(wts[0],wts[4],wts[5]);
+ if(paper>.01){const o=scrollY*.5;cx.globalAlpha=paper;cx.lineWidth=1;
+  cx.strokeStyle='rgba(20,20,20,.045)';cx.beginPath();for(let x=mod(-0,24);x<W;x+=24){cx.moveTo(x+.5,0);cx.lineTo(x+.5,H)}for(let y=mod(-o,24);y<H;y+=24){cx.moveTo(0,y+.5);cx.lineTo(W,y+.5)}cx.stroke();
+  cx.strokeStyle='rgba(20,20,20,.085)';cx.beginPath();for(let x=0;x<W;x+=120){cx.moveTo(x+.5,0);cx.lineTo(x+.5,H)}for(let y=mod(-o,120);y<H;y+=120){cx.moveTo(0,y+.5);cx.lineTo(W,y+.5)}cx.stroke();
+  cx.fillStyle='rgba(20,20,20,.35)';for(let x=0;x<W;x+=120)for(let y=mod(-o,120);y<H;y+=120){cx.fillRect(x-3,y,7,1);cx.fillRect(x,y-3,1,7)}}
+ // 01 silicon
+ if(wts[1]>.01&&pcbTile){const {c,TH}=pcbTile,off=mod(scrollY*.35,TH);cx.globalAlpha=wts[1]*.55;
+  cx.drawImage(c,0,-off,W,TH);cx.drawImage(c,0,TH-off,W,TH);
+  if(!reduce&&pcbPulses.length<14&&Math.random()<.2){const tr=pcbTraces[RI(0,pcbTraces.length-1)];pcbPulses.push({tr,d:0,L:plen(tr),s:R(1.6,3)})}
+  cx.globalAlpha=wts[1];pcbPulses.forEach(q=>{q.d+=q.s;for(let k=0;k<10;k++){const [x,y]=pat(q.tr,Math.max(0,q.d-k*5));const yy=mod(y-off,TH);if(yy>H+10)continue;
+    cx.fillStyle=k?`rgba(255,196,110,${.5-k*.05})`:'#FFE2B0';cx.beginPath();cx.arc(x,yy,k?2.2:3,0,7);cx.fill()}});
+  pcbPulses=pcbPulses.filter(q=>q.d<q.L)}
+ // 02 networks & cloud
+ if(wts[2]>.01){
+  // planet: latitude/longitude wireframe
+  const gx=W*.82,gy=H*.62,gr=Math.min(W,H)*.42;cx.globalAlpha=wts[2]*.28;cx.strokeStyle='#5AB4FF';cx.lineWidth=1;
+  cx.beginPath();cx.arc(gx,gy,gr,0,7);cx.stroke();
+  for(let k=1;k<6;k++){const yy=gy-gr+k*gr*2/6,rx=Math.sqrt(gr*gr-(yy-gy)**2);cx.beginPath();cx.ellipse(gx,yy,rx,rx*.12,0,0,7);cx.stroke()}
+  for(let k=0;k<6;k++){const a=(k/6)*Math.PI+t*.00008;cx.beginPath();cx.ellipse(gx,gy,Math.abs(Math.cos(a))*gr,gr,0,0,7);cx.stroke()}
+  net.forEach(L=>{const off=scrollY*L.par;cx.globalAlpha=wts[2]*L.al*.55;cx.strokeStyle='#5AB4FF';cx.lineWidth=L.sz*.45;cx.beginPath();
+   const P=n=>[n.x,mod(n.y-off,L.TH)-H*.2];
+   L.nodes.forEach(n=>{if(!reduce){n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1}const a=P(n);n.l.forEach(j=>{const b=P(L.nodes[j]);if(Math.abs(a[1]-b[1])<200){cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1])}})});cx.stroke();
+   cx.globalAlpha=wts[2]*L.al;cx.fillStyle='#9fd3ff';L.nodes.forEach(n=>{const a=P(n);cx.fillRect(a[0]-L.sz,a[1]-L.sz,L.sz*2,L.sz*2)});
+   if(L.par===.5&&!reduce&&Math.random()<.3){const n=L.nodes[RI(0,L.nodes.length-1)];netPk.push({L,a:n,b:L.nodes[n.l[0]],p:0})}});
+  cx.lineWidth=2;netPk.forEach(q=>{q.p+=.014;const off=scrollY*q.L.par,ay=mod(q.a.y-off,q.L.TH)-H*.2,by=mod(q.b.y-off,q.L.TH)-H*.2;if(Math.abs(ay-by)>200)return;
+   const x=q.a.x+(q.b.x-q.a.x)*q.p,y=ay+(by-ay)*q.p,x2=q.a.x+(q.b.x-q.a.x)*Math.max(0,q.p-.15),y2=ay+(by-ay)*Math.max(0,q.p-.15);
+   cx.globalAlpha=wts[2];cx.strokeStyle='#cfe8ff';cx.beginPath();cx.moveTo(x2,y2);cx.lineTo(x,y);cx.stroke()});netPk=netPk.filter(q=>q.p<1)}
+ // 03 agents: node graph with pulses
+ if(wts[3]>.01&&graph){const off=scrollY*.25,P=n=>[n.x,mod(n.y-off,graph.TH)-H*.15];cx.globalAlpha=wts[3]*.35;cx.strokeStyle='#19C7B4';cx.lineWidth=1;
+  graph.links.forEach(([a,b])=>{const A=P(a),B=P(b);if(B[1]-A[1]>H*.8||A[1]-B[1]>H*.8)return;const mx=(A[0]+B[0])/2;cx.beginPath();cx.moveTo(A[0],A[1]);cx.bezierCurveTo(mx,A[1],mx,B[1],B[0],B[1]);cx.stroke()});
+  graph.nodes.forEach(n=>{const [x,y]=P(n);cx.globalAlpha=wts[3]*(n.k?.75:.4);cx.strokeStyle='#19C7B4';cx.fillStyle=n.k?'#19C7B4':'#0B0B0D';cx.fillRect(x-6,y-6,12,12);cx.strokeRect(x-6.5,y-6.5,13,13)});
+  if(!reduce&&gPulse.length<10&&Math.random()<.12){gPulse.push({l:graph.links[RI(0,graph.links.length-1)],t:0})}
+  gPulse.forEach(q=>{q.t+=.012;const A=P(q.l[0]),B=P(q.l[1]);if(Math.abs(B[1]-A[1])>H*.8)return;for(let k=0;k<8;k++){const [x,y]=bez({x:A[0],y:A[1]},{x:B[0],y:B[1]},Math.max(0,q.t-k*.02));cx.globalAlpha=wts[3]*(1-k/8);cx.fillStyle='#7ff5e6';cx.fillRect(x-2,y-2,4,4)}});
+  gPulse=gPulse.filter(q=>q.t<1)}
+ // 06 contact: oscilloscope
+ if(wts[6]>.01){cx.globalAlpha=wts[6]*.5;cx.strokeStyle='rgba(255,255,255,.06)';cx.lineWidth=1;cx.beginPath();for(let x=0;x<W;x+=60){cx.moveTo(x,0);cx.lineTo(x,H)}for(let y=0;y<H;y+=60){cx.moveTo(0,y);cx.lineTo(W,y)}cx.stroke();
+  [[.72,40,.012,'#2B59FF',2],[.78,24,.02,'#19C7B4',1.4],[.84,16,.03,'#E0A04A',1.2]].forEach(([yy,a,f,c,lw],i)=>{cx.globalAlpha=wts[6]*.8;cx.strokeStyle=c;cx.lineWidth=lw;cx.beginPath();
+   for(let x=0;x<=W;x+=4){const y=H*yy+Math.sin(x*f+t*.002*(i+1))*a*Math.sin(x*.002+t*.0005);x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke()})}
+ cx.globalAlpha=1;requestAnimationFrame(frame)}
 
 /* fig 01: traffic light state machine */
 (function(){
@@ -867,16 +1011,41 @@ setInterval(()=>{bot.classList.add('blink');setTimeout(()=>bot.classList.remove(
 const toggle=o=>{ask.classList.toggle('open',o);bot.setAttribute('aria-expanded',o);if(o)setTimeout(()=>$('#q').focus(),50)};
 bot.onclick=()=>toggle(!ask.classList.contains('open'));$('#closeAsk').onclick=()=>toggle(false);
 addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
-const FALL=[
- [/solven|founder|startup|company|leave|commit/i,"Solven is a student venture Mohab co-founded, bringing software, automation and AI agents to businesses in Egypt and the Gulf. As Solutions Lead he runs discovery, scopes projects, writes technical proposals and delivers the builds, including a clinic platform that's live in production."],
- [/electronic|hardware|embedded|verilog|circuit|micro|pic/i,"He programmed a PIC16F877A microcontroller in C to run a traffic-light state machine with a pedestrian button, 7-segment countdown and UART logging, and designed full adder circuits in Verilog, verified in ModelSim."],
- [/cloud|aws|azure|devops|deploy|docker/i,"He's AZ-900 certified and studying for AWS Solutions Architect Associate. He deploys his own projects on Vercel and Render, with Docker sandboxes and CI on GitHub Actions."],
- [/network|dubizzle|intern|security|fortinet|crowdstrike/i,"At Dubizzle (July 2026) he designed enterprise network topologies with redundant cores and VLANs, restored admin access on firewalls and switches, worked with CrowdStrike and Fortinet, and presented a telephony comparison brief."],
- [/gpa|educat|universit|auc|degree|grade|ielts|dean/i,"He's an Electronics and Communications Engineering junior at AUC, expected to graduate in Fall 2028, with a 3.72 GPA, Dean's List every regular semester and a 50% merit scholarship. IELTS 8.0."],
- [/project|strongest|best|built|agent|codesentinel/i,"CodeSentinel is a strong pick: a 3-agent pipeline that finds vulnerabilities in a GitHub repo, fixes them, validates each fix in a Docker sandbox and opens the pull request itself. His Operational Control Engine is backed by a 171-test suite."],
- [/skill|tool|stack|language|python/i,"Python, C, C++, SQL, TypeScript, CrewAI, LangChain, Claude API, n8n, FastAPI, Azure, AWS, Docker, GitHub Actions, Vercel, Render, Fortinet, PIC16F877A and Verilog."],
- [/contact|email|reach|hire|linkedin|cv/i,"Email mohab.badawy12@gmail.com, find him on LinkedIn at linkedin.com/in/mohab-badawy-auc, or download his CV from the top of the page."]];
-const fall=q=>{for(const [r,a] of FALL)if(r.test(q))return a;return "I'm not sure about that one. Mohab can tell you directly at mohab.badawy12@gmail.com."};
+/* built-in brain: answers from Mohab's facts when the live AI isn't available */
+const KB=[
+ {k:'hi hello hey salam yo morning evening',a:"Hi! I can tell you about Mohab's projects (embedded, networks, cloud, AI agents, products), his experience, education, skills or how to reach him. What would you like to know?"},
+ {k:'who mohab about him summary yourself introduce overview background tell',a:"Mohab Badawy is an Electronics and Communications Engineering junior at AUC (GPA 3.72, Dean's List) based in Cairo. He works across the whole stack: microcontrollers, enterprise networks, cloud deployment and multi-agent AI, and he co-founded Solven, a student venture with a client platform live in production."},
+ {k:'automation automate workflow workflows n8n agent agents ai llm multi-agent crewai langchain claude genai artificial intelligence',a:"Automation and AI is the layer he spends most time in. He built CodeSentinel, a 3-agent pipeline (CrewAI, LangChain, Docker) that finds and fixes security issues and opens the pull request itself, and the Operational Control Engine (Python, FastAPI, n8n), which routes business issues to auto-resolution, human approval or escalation, backed by a 171-test suite. He also designed a multi-agent architecture where role-specific agents share one coordination layer."},
+ {k:'strongest best proud impressive top project projects portfolio built build',a:"Three stand out: CodeSentinel (multi-agent security fixes proven in Docker sandboxes), the Operational Control Engine (171 automated tests, live demo at demo.solvenhq.com), and a clinic booking platform with a staff dashboard that's live in production for a real client."},
+ {k:'codesentinel security vulnerability vulnerabilities bandit cve sandbox pull request',a:"CodeSentinel is an autonomous 3-agent security pipeline. It scans a GitHub repo, finds vulnerabilities with Bandit, AST parsing and CVE research, refactors the insecure code, validates each fix in an isolated Docker sandbox and opens a pull request automatically. Stack: Python, CrewAI, LangChain, FastAPI, React, Docker. It's on his GitHub (mohabbadawy1/CodeSentinel)."},
+ {k:'control engine operational exception routing queue idempotent audit tests test 171 demo',a:"The Operational Control Engine is an exception-management service: each operational issue goes to auto-resolution, human approval or escalation, with persistent queues, retries, idempotent execution and a full audit trail. It's built in Python, FastAPI, SQLite and n8n, verified by 171 automated tests, with a live demo on simulated data at demo.solvenhq.com."},
+ {k:'electronics electronic hardware embedded microcontroller pic circuit circuits traffic light verilog modelsim fpga logic adder digital uart c',a:"On the hardware side he programmed a PIC16F877A microcontroller in C to run a traffic-light state machine with a pedestrian button, a 7-segment countdown and UART state logging, and designed full adder circuits in Verilog, verified in ModelSim. His degree is Electronics and Communications Engineering at AUC."},
+ {k:'network networking networks dubizzle internship intern firewall fortinet fortigate crowdstrike vlan switch router telephony sip',a:"At Dubizzle (IT intern, July 2026) he designed enterprise network topologies with redundant core switches, firewalls, VLAN segmentation and out-of-band management, restored admin access on firewalls and switches, worked with CrowdStrike and Fortinet, and presented a telephony and SIP trunking comparison to the IT team and his manager."},
+ {k:'cloud aws azure devops deploy deployment docker vercel render ci cd github actions kubernetes terraform hosting',a:"He's Microsoft Azure certified (AZ-900) and studying for AWS Solutions Architect Associate. He deploys his own work: Next.js apps on Vercel, an always-on Render service running a client's site and staff dashboard, custom domains and DNS, Docker sandboxes and CI with GitHub Actions."},
+ {k:'certification certifications certified certificate az-900 az900 exam',a:"He holds Microsoft Certified: Azure Fundamentals (AZ-900) and is studying for AWS Solutions Architect Associate. He also has IELTS Academic 8.0."},
+ {k:'solven company startup venture founder co-founder cofounder business consulting clients client',a:"Solven is a student venture Mohab co-founded to bring software, automation and AI agents to businesses in Egypt and the Gulf. As Solutions Lead he runs discovery calls, scopes projects, writes technical proposals and architecture (including one for a courier marketplace platform) and delivers the builds. It's essentially hands-on consulting with real deadlines."},
+ {k:'commit commitment leave full-time fulltime internship focus time available availability start summer when',a:"He's open to summer 2027 internships and graduates in Fall 2028. Solven is a student venture; he treats it as hands-on consulting experience and is focused on joining a firm to work on bigger problems. Best to discuss specifics with him at mohab.badawy12@gmail.com."},
+ {k:'clinic booking platform website dashboard production live real client whatsapp patients doctor',a:"He delivered a booking website and private staff dashboard for a pediatric and lactation clinic, live in production at dralaahussien.com with the dashboard on its own subdomain, hosted on Render. He also built a WhatsApp booking assistant for the next phase."},
+ {k:'nudge study planning app students canvas lms supabase nextjs next.js fastapi startup competition',a:"Nudge is a study-planning web app he co-founded that tells university students what to study next (studynudge.app). He built its Canvas LMS sync with encrypted tokens, an SSRF guard, rate limiting and 50+ test files. Stack: Next.js, TypeScript, FastAPI, Supabase, Claude API. It was pitched at AUC's startup competition."},
+ {k:'education university auc degree major gpa grade grades dean deans list scholarship graduate graduation study studies student year junior',a:"He's an Electronics and Communications Engineering junior at The American University in Cairo, expected to graduate in Fall 2028, with a 3.72 GPA, Dean's List every regular semester and a 50% merit scholarship on admission."},
+ {k:'experience work worked jobs job history internships siac qnb bank construction',a:"Experience: Co-founder & Solutions Lead at Solven (Jul 2026 to now), IT intern at Dubizzle (Jul 2026), engineering intern at SIAC Construction (Sep 2023) and banking intern at QNB Alahli (Feb to Mar 2023)."},
+ {k:'leadership lead leader team club ncimun mun quds events marketing teamwork',a:"He was Marketing Team Leader at NCIMUN (Nov 2026), leading the team and quality-checking work before sign-off, and he's Co-Head of Events at the Al Quds Club at AUC, coordinating across the club's committees."},
+ {k:'skills skill tools stack programming coding code languages language python c++ sql typescript tech technologies',a:"Python, C, C++, SQL and TypeScript; CrewAI, LangChain, Claude API, n8n, FastAPI; Azure, AWS, Docker, GitHub Actions, Vercel, Render; VLANs, Fortinet, CrowdStrike; PIC16F877A, MPLAB X, Verilog and ModelSim."},
+ {k:'english arabic speak spoken ielts languages language',a:"He speaks English (IELTS Academic 8.0) and Arabic."},
+ {k:'where location based live city cairo egypt kuwait relocate',a:"He's based in Cairo, Egypt, and grew up in Kuwait."},
+ {k:'why hire fit consulting consultant role roles strengths strength stand out unique different',a:"He combines engineering depth (embedded, networks, cloud, AI agents) with client-facing work: discovery, scoping and proposals at Solven, plus a platform he delivered that's live in production. That mix suits technology consulting, cloud and AI engineering roles."},
+ {k:'contact email reach linkedin github phone call message hire talk interview',a:"Email mohab.badawy12@gmail.com, LinkedIn linkedin.com/in/mohab-badawy-auc, GitHub github.com/mohabbadawy1."},
+ {k:'cv resume pdf download',a:"You can download his one-page CV from the CV button at the top of the page, or at mohabbadawy.dev/cv.pdf."},
+ {k:'freelance freelancer services hire project projects business build price cost rate',a:"For freelance work, see mohabbadawy.dev/hire: he builds AI agents, automations, custom software and websites for businesses. For pricing, email mohab.badawy12@gmail.com."},
+];
+const STOP=new Set('the a an is are was what whats about his he him does do did any tell me can you of in on for to and or with how much many has have it its this that there your mohab mohabs'.split(' '));
+const norm=w=>w.toLowerCase().replace(/[^a-z0-9+.-]/g,'').replace(/(ing|ed|es|s)$/,'');
+function fall(q){
+ const ws=q.toLowerCase().split(/[\s,?!.;:()'"/]+/).filter(w=>w&&!STOP.has(w));
+ let best=null,bs=0;
+ KB.forEach(e=>{const keys=e.k.split(' ');let sc=0;ws.forEach(w=>{const n=norm(w);keys.forEach(k=>{const kn=norm(k);if(w===k)sc+=3;else if(n&&kn&&(n===kn||(n.length>3&&(kn.startsWith(n)||n.startsWith(kn)))))sc+=2})});if(sc>bs){bs=sc;best=e}});
+ if(best&&bs>=2)return best.a;
+ return "Good question. I don't have a detail on that exact point, but here's the short version: Mohab is an ECE junior at AUC (GPA 3.72) working across embedded systems, networks, cloud and AI automation, with a client platform live in production. Ask me about his projects, experience, skills or education, or email him at mohab.badawy12@gmail.com."}
 const addM=(t,c)=>{const d=document.createElement('div');d.className='m '+c;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
 async function send(q){q=q.trim();if(!q)return;addM(q,'u');$('#chips').style.display='none';const th=addM('thinking…','t');let a='';
  try{const r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q,hist,mode:'cv'})});if(r.ok){const j=await r.json();a=j.text||''}}catch(e){}
@@ -887,7 +1056,7 @@ $$('#chips button').forEach(b=>b.onclick=()=>send(b.textContent));
 /* boot */
 function all(){buildSpine();drawSpine();pickCh()}
 size();all();requestAnimationFrame(frame);
-addEventListener('scroll',()=>{drawSpine();pickCh()},{passive:true});
+addEventListener('scroll',()=>{drawSpine();pickCh();const m=document.documentElement.scrollHeight-innerHeight;$('#railFill').style.transform=`scaleY(${Math.min(1,scrollY/m)})`},{passive:true});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();all()},150)});
 addEventListener('load',all);document.fonts&&document.fonts.ready.then(all);
 setTimeout(all,1500);
