@@ -1,8 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // The whole site is one hand-built page in public/index.html.
+  // Two hand-built pages: the CV site (public/index.html) and the freelance site at /hire (public/hire.html).
   async rewrites() {
-    return [{ source: '/', destination: '/index.html' }];
+    return [
+      { source: '/', destination: '/index.html' },
+      { source: '/hire', destination: '/hire.html' },
+    ];
   },
   async headers() {
     return [

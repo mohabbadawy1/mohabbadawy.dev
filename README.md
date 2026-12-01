@@ -2,7 +2,8 @@
 
 Mohab Badawy's personal site: four AI agents build the page live, a robot companion gives the tour and answers questions, and the contact form runs as a workflow.
 
-- `public/index.html` is the whole site (one hand-built page, photo inlined).
+- `public/index.html` is the CV site at `/` (one hand-built page, photo inlined). "Download CV" uses its print stylesheet, so the browser saves a clean 2-page PDF.
+- `public/hire.html` is the freelance site at `/hire` (the AI-agent "site builds itself" page).
 - `app/api/ask` is the chat agent. It calls the Claude API with the facts in `lib/facts.ts`.
 - `app/api/contact` is the contact form. It sends the message to your inbox through Resend.
 
@@ -45,4 +46,4 @@ Set a monthly spend limit in the console. The route already caps each visitor at
 After changing environment variables, redeploy from the Vercel dashboard so they take effect.
 
 ## Editing the site
-Everything visual lives in `public/index.html`. If you change facts about yourself, update both the `FACTS` text in that file (used for offline answers) and `lib/facts.ts` (used by the live chat agent).
+Everything visual lives in `public/index.html` (CV) and `public/hire.html` (freelance). If you change facts about yourself, update both the `FACTS` text in that file (used for offline answers) and `lib/facts.ts` (used by the live chat agent).
