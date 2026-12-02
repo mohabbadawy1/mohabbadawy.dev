@@ -232,12 +232,17 @@ button{font:inherit;color:inherit}
 .cv-stage.show .pin{opacity:1}
 .paper:hover .pin{transform:translateZ(70px)}
 /* cursor */
-.cur{position:fixed;left:0;top:0;z-index:100;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--blue);pointer-events:none;display:grid;place-items:center;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .3s;mix-blend-mode:normal}
-.cur span{font:500 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .2s}
-.cur.big{width:74px;height:74px;margin:-37px 0 0 -37px}
-.cur.big span{opacity:1}
-.cur.link{width:34px;height:34px;margin:-17px 0 0 -17px;background:rgba(43,89,255,.25)}
-@media (pointer:coarse){.cur{display:none}}
+.cur,.ring{position:fixed;left:0;top:0;pointer-events:none;z-index:100}
+.cur{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff;border-radius:50%;mix-blend-mode:difference}
+.ring{width:40px;height:40px;margin:-20px 0 0 -20px;border:1.5px solid #fff;border-radius:50%;mix-blend-mode:difference;display:grid;place-items:center;transition:width .45s var(--ease),height .45s var(--ease),margin .45s var(--ease),border-radius .45s var(--ease),background .3s,border-color .3s,opacity .3s}
+.ring span{font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .2s;white-space:nowrap}
+.ring.link{width:56px;height:56px;margin:-28px 0 0 -28px;background:#fff}
+.ring.view{width:88px;height:88px;margin:-44px 0 0 -44px;background:var(--blue);border-color:var(--blue);mix-blend-mode:normal}
+.ring.view span{opacity:1}
+.ring.pix{border-radius:2px;width:30px;height:30px;margin:-15px 0 0 -15px}
+.ring.down{width:24px;height:24px;margin:-12px 0 0 -12px}
+.ring.hide,.cur.hide{opacity:0}
+@media (pointer:coarse){.cur,.ring{display:none}}
 
 .soft{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:72px}
 .sk{border-top:1px solid #fff;padding-top:18px;transition:transform .5s var(--ease)}
@@ -332,7 +337,7 @@ button{font:inherit;color:inherit}
 </head>
 <body>
 
-<div class="cur" id="cur" aria-hidden="true"><span id="curT"></span></div>
+<div class="cur" id="cur" aria-hidden="true"></div><div class="ring" id="ring" aria-hidden="true"><span id="curT"></span></div>
 <header class="hd" id="hd">
   <a href="#top" class="mark" aria-label="Mohab Badawy, home">
     <svg class="logo" viewBox="0 0 80 64" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="7.5"><path d="M9.5 55V31.5a8 8 0 0 1 16 0V55M25.5 31.5a8 8 0 0 1 16 0V55"/><path d="M41.5 6V55"/><circle cx="53.25" cy="42.25" r="11.25"/></g><rect x="68" y="48" width="7.5" height="7.5" fill="#2B59FF"/></svg>
@@ -619,7 +624,7 @@ function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onloa
   if(!gl)return;
   const VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
   const FS=`precision highp float;
-  uniform vec2 uRes;uniform float uTime,uHover,uDpr,uIntro;uniform vec2 uMouse,uPar;uniform vec4 uRect;uniform sampler2D uImg;uniform vec3 uRip[10];
+  uniform vec2 uRes;uniform float uTime,uHover,uDpr,uIntro,uBurst;uniform vec2 uMouse,uPar;uniform vec4 uRect;uniform sampler2D uImg;uniform vec3 uRip[10];
   varying vec2 v;
   float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
   float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}
@@ -630,19 +635,19 @@ function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onloa
     vec2 px=vec2(v.x*uRes.x,(1.-v.y)*uRes.y);
     vec2 disp=vec2(0.);
     for(int i=0;i<10;i++){vec3 r=uRip[i];float age=uTime-r.z;if(age<0.||age>2.6)continue;vec2 d=px-r.xy;float dist=length(d);
-      float rad=age*300.*uDpr;float k=age/2.6;float w=exp(-pow((dist-rad)/(56.*uDpr),2.))*(1.-k)*(1.-k)*smoothstep(0.,.25,age);disp+=d/(dist+1.)*w*8.*uDpr;}
+      float rad=age*300.*uDpr;float k=age/2.6;float w=exp(-pow((dist-rad)/(56.*uDpr),2.))*(1.-k)*(1.-k)*smoothstep(0.,.25,age);disp+=d/(dist+1.)*w*(8.+uBurst*14.)*uDpr;}
     vec2 p=px+disp;
     float m=min(uRes.x,uRes.y);
     vec2 c=vec2(uRect.x+uRect.z*.5,uRect.y+uRect.w*.38)-uPar*26.*uDpr;
     vec2 q=(p-c)/m;
     float t=uTime;
-    float ang=atan(q.y,q.x),r=length(q*vec2(1.,1.08));
+    float ang=atan(q.y,q.x)+uBurst*uBurst*1.8,r=length(q*vec2(1.,1.08));
     float nn=fbm(q*2.4+vec2(t*.035,-t*.025));
     float petals=.045*sin(ang*6.+t*.22+nn*5.)+.03*sin(ang*11.-t*.31+nn*3.)+.02*sin(ang*17.+t*.5);
-    float edge=(.43+petals+(nn-.5)*.16)*(.15+.85*uIntro)*(1.+uHover*.07);
+    float edge=(.43+petals*(1.+uBurst*1.5)+(nn-.5)*.16)*(.15+.85*uIntro)*(1.+uHover*.07+uBurst*.22);
     float core=smoothstep(edge,edge-.33,r);
     float swirl=fbm(vec2(ang*1.6+t*(.05+uHover*.12),r*3.-t*(.12+uHover*.25))+nn);
-    float val=clamp(core*(.62+.75*swirl),0.,1.);
+    float val=clamp(core*(.62+.75*swirl)+core*uBurst*.35,0.,1.);
     vec3 cream=vec3(.937,.922,.89),ice=vec3(.80,.85,1.),cob=vec3(.169,.349,1.),deep=vec3(.06,.16,.62),navy=vec3(.035,.08,.28);
     vec3 sm=mix(cream,ice,smoothstep(.02,.3,val));sm=mix(sm,cob,smoothstep(.32,.68,val));sm=mix(sm,deep,smoothstep(.68,.9,val));sm=mix(sm,navy,smoothstep(.9,1.,val));
     float cell=2.;float bb=bayer(p/cell);float lv=val*4.+(bb-.5)*1.15;
@@ -658,7 +663,7 @@ function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onloa
   const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
   const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
   const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-  const U={};['uRes','uTime','uHover','uDpr','uMouse','uRect','uImg','uRip','uIntro','uPar'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+  const U={};['uRes','uTime','uHover','uDpr','uMouse','uRect','uImg','uRip','uIntro','uPar','uBurst'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
   document.documentElement.classList.add('gl-on');let ready=true;
   let dpr=.5,W=0,H=0,rect=[0,0,1,1];
   function size(){dpr=.5;const r=hero.getBoundingClientRect();W=cv.width=Math.round(r.width*dpr);H=cv.height=Math.round(r.height*dpr);
@@ -667,18 +672,18 @@ function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onloa
   const rip=new Float32Array(30).fill(-99);let ri=0,last=0,t0=performance.now();
   const now=()=>(performance.now()-t0)/1000;
   function addRip(x,y){rip[ri*3]=x*dpr;rip[ri*3+1]=y*dpr;rip[ri*3+2]=now();ri=(ri+1)%10}
-  let mx=-9999,my=-9999,hov=0,hovT=0,lx=0,ly=0,parX=0,parY=0,parTX=0,parTY=0,introT0=-1;
+  let burst=0,mx=-9999,my=-9999,hov=0,hovT=0,lx=0,ly=0,parX=0,parY=0,parTX=0,parTY=0,introT0=-1;
   hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;parTX=(mx/r.width-.5)*2;parTY=(my/r.height-.5)*2;
     const pr=ph.getBoundingClientRect();hovT=(e.clientX>pr.left&&e.clientX<pr.right&&e.clientY>pr.top&&e.clientY<pr.bottom)?1:0;
     const tt=now(),dd=Math.hypot(mx-lx,my-ly);if(!reduce&&tt-last>.22&&dd>40){addRip(mx,my);last=tt;lx=mx;ly=my}},{passive:true});
   hero.addEventListener('pointerleave',()=>{hovT=0});
-  hero.addEventListener('pointerdown',e=>{const r=hero.getBoundingClientRect();addRip(e.clientX-r.left,e.clientY-r.top)});
+  hero.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;burst=1;addRip(x,y);if(!reduce){setTimeout(()=>addRip(x,y),140);setTimeout(()=>addRip(x,y),300)}});
   let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(hero);
   let amb=0;
   function frame(){requestAnimationFrame(frame);if(!ready||!vis)return;const t=reduce?8:now();
     if(!reduce&&t-amb>6){amb=t;addRip(rect[0]/dpr+rect[2]/dpr*.5,rect[1]/dpr+rect[3]/dpr*.38)}
-    hov+=(hovT-hov)*.05;parX+=(parTX-parX)*.06;parY+=(parTY-parY)*.06;if(!reduce){ph.style.setProperty('--px',(parX*10).toFixed(2)+'px');ph.style.setProperty('--py',(parY*6).toFixed(2)+'px')}if(introT0<0)introT0=t;const ik=reduce?1:Math.min(1,(t-introT0)/1.7),intro=1-Math.pow(1-ik,3);
-    gl.viewport(0,0,W,H);gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uTime,t);gl.uniform1f(U.uHover,hov);gl.uniform1f(U.uDpr,dpr);gl.uniform1f(U.uIntro,intro);gl.uniform2f(U.uPar,reduce?0:parX,reduce?0:parY);
+    hov+=(hovT-hov)*.05;burst*=.955;parX+=(parTX-parX)*.06;parY+=(parTY-parY)*.06;if(!reduce){ph.style.setProperty('--px',(parX*10).toFixed(2)+'px');ph.style.setProperty('--py',(parY*6).toFixed(2)+'px')}if(introT0<0)introT0=t;const ik=reduce?1:Math.min(1,(t-introT0)/1.7),intro=1-Math.pow(1-ik,3);
+    gl.viewport(0,0,W,H);gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uTime,t);gl.uniform1f(U.uHover,hov);gl.uniform1f(U.uDpr,dpr);gl.uniform1f(U.uIntro,intro);gl.uniform1f(U.uBurst,burst);gl.uniform2f(U.uPar,reduce?0:parX,reduce?0:parY);
     gl.uniform2f(U.uMouse,mx*dpr,my*dpr);gl.uniform4f(U.uRect,rect[0],rect[1],rect[2],rect[3]);gl.uniform3fv(U.uRip,rip);gl.uniform1i(U.uImg,0);
     gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
   frame();
@@ -736,14 +741,21 @@ if(fine&&!reduce){stage.addEventListener('pointermove',e=>{const r=stage.getBoun
   paper.style.transform='rotateX('+(-y*10)+'deg) rotateY('+(x*14)+'deg) rotateZ(0deg) scale(1.02)';paper.style.setProperty('--gx',(x+.5)*100+'%');paper.style.setProperty('--gy',(y+.5)*100+'%')});
   stage.addEventListener('pointerleave',()=>{paper.style.transform=''})}
 
-/* cursor */
-if(fine&&!reduce){const cur=$('#cur'),ct=$('#curT');let cx=innerWidth/2,cy=innerHeight/2,tx2=cx,ty2=cy;
-  addEventListener('pointermove',e=>{tx2=e.clientX;ty2=e.clientY;const el=e.target.closest('a,button,.paper,.wk,canvas');
-    cur.classList.toggle('big',!!(el&&(el.classList.contains('wk')||el.classList.contains('paper'))));
-    cur.classList.toggle('link',!!(el&&!el.classList.contains('wk')&&!el.classList.contains('paper')));
-    ct.textContent=el&&el.classList.contains('paper')?'Open':el&&el.classList.contains('wk')?'View':''},{passive:true});
-  (function f(){cx+=(tx2-cx)*.22;cy+=(ty2-cy)*.22;cur.style.transform='translate('+cx+'px,'+cy+'px)';requestAnimationFrame(f)})();
-  document.documentElement.style.cursor='none';const st=document.createElement('style');st.textContent='a,button,canvas,.paper{cursor:none}';document.head.appendChild(st)}
+/* cursor: instant dot + springy ring that morphs by context */
+if(fine&&!reduce){const cur=$('#cur'),ring=$('#ring'),ct=$('#curT');let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y,vx=0,vy=0;
+  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;cur.classList.remove('hide');ring.classList.remove('hide');
+    const el=e.target.closest('a,button,.paper,.wk,input');const view=el&&(el.classList.contains('wk')||el.classList.contains('paper'));
+    ring.classList.toggle('view',!!view);ring.classList.toggle('link',!!(el&&!view));
+    ring.classList.toggle('pix',!el&&!!e.target.closest('.hero'));
+    ct.textContent=view?(el.classList.contains('paper')?'Open':'View'):''},{passive:true});
+  addEventListener('pointerdown',()=>ring.classList.add('down'));addEventListener('pointerup',()=>ring.classList.remove('down'));
+  document.addEventListener('mouseleave',()=>{cur.classList.add('hide');ring.classList.add('hide')});
+  (function f(){vx+=(x-rx)*.18;vy+=(y-ry)*.18;vx*=.62;vy*=.62;rx+=vx;ry+=vy;
+    const sp=Math.min(Math.hypot(vx,vy)/30,.35),ang=Math.atan2(vy,vx)*180/Math.PI;
+    cur.style.transform='translate('+x+'px,'+y+'px)';
+    ring.style.transform='translate('+rx+'px,'+ry+'px) rotate('+ang+'deg) scale('+(1+sp)+','+(1-sp*.6)+') rotate('+(-ang)+'deg)';
+    requestAnimationFrame(f)})();
+  const st=document.createElement('style');st.textContent='html,a,button,canvas,.paper,input,.wk{cursor:none}';document.head.appendChild(st)}
 
 /* assistant */
 const ask=$('#ask'),btn=$('#askBtn'),msgs=$('#msgs'),hist=[];
