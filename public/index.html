@@ -193,8 +193,8 @@ button{font:inherit;color:inherit}
 /* big marquee */
 .bigmq{overflow:hidden;padding:110px 0 30px}
 .bigmq-t{display:flex;align-items:center;gap:40px;width:max-content;will-change:transform}
-.bigmq span{font:600 clamp(64px,10vw,170px)/1 var(--disp);letter-spacing:-.05em;white-space:nowrap}
-.bigmq span.o{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.bigmq span{font:600 clamp(64px,10vw,170px)/1 var(--disp);letter-spacing:-.04em;white-space:nowrap;font-variation-settings:'opsz' 96}
+.bigmq span.o{color:var(--bg);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;letter-spacing:-.03em}
 .bigmq i{font-style:normal;font-size:clamp(40px,5vw,80px);color:var(--blue);display:inline-block;animation:spin 8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* bands */
@@ -244,8 +244,22 @@ button{font:inherit;color:inherit}
 .sk h3{font:600 clamp(26px,2.4vw,36px)/1 var(--disp);letter-spacing:-.035em;margin:14px 0 12px}
 .sk p{font-size:15px;color:#E6ECFF;line-height:1.5}
 /* reveals */
-.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform 1s var(--ease)}
 .js .rv.show{opacity:1;transform:none}
+.js .wk.rv{transform:translateX(-28px)}
+.js .wk.rv.show{transform:none}
+.js .xp.rv{transform:translateY(60px) scale(.97)}
+.js .xp.rv.show{transform:none}
+.js .cv-stage .paper{opacity:0;transform:rotateX(34deg) rotateY(-30deg) rotateZ(10deg) translateY(80px)}
+.js .cv-stage.show .paper{opacity:1;transform:rotateX(16deg) rotateY(-20deg) rotateZ(5deg);transition:transform 1.4s var(--ease),opacity 1s var(--ease)}
+.js .contact .huge.rv{clip-path:inset(0 100% 0 0);transform:none;opacity:1;transition:clip-path 1.4s cubic-bezier(.7,0,.2,1)}
+.js .contact .huge.rv.show{clip-path:inset(0 0 0 0)}
+.js .pv canvas{opacity:0;transition:opacity 1.2s .3s var(--ease)}
+.js .rv.show .pv canvas{opacity:1}
+.ln{border-top-color:transparent!important;position:relative}
+.ln:after{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 1.3s var(--ease)}
+.ln.show:after{transform:none}
+.sec-h .big{transition-delay:0s}
 .js .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
 .js .split .w>span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--ease)}
 .js .split.show .w>span{transform:none}
@@ -358,7 +372,7 @@ button{font:inherit;color:inherit}
 <section class="sec" id="experience" aria-label="Experience">
   <div class="sec-h"><h2 class="big split">Experience</h2><a class="micro lnk" href="#resume">See the résumé ↓</a></div>
   <div class="stack">
-    <article class="xp k-ink" style="--i:0">
+    <article class="rv xp k-ink" style="--i:0">
       <div class="xp-top micro"><span>01 / 04</span><span>Jul 2026 — Now</span><span>Cairo · Egypt &amp; GCC</span><span>Student venture · part-time</span><span class="now">Current</span></div>
       <div class="xp-body">
         <div class="xp-l"><h3>Solven</h3><p class="xp-role">Solutions Lead, founding team</p></div>
@@ -366,7 +380,7 @@ button{font:inherit;color:inherit}
       </div>
       <span class="xp-n" aria-hidden="true">01</span>
     </article>
-    <article class="xp k-blue" style="--i:1">
+    <article class="rv xp k-blue" style="--i:1">
       <div class="xp-top micro"><span>02 / 04</span><span>Jul 2026</span><span>Cairo, Egypt</span><span>IT department</span></div>
       <div class="xp-body">
         <div class="xp-l"><h3>Dubizzle</h3><p class="xp-role">Information Technology Intern</p></div>
@@ -374,7 +388,7 @@ button{font:inherit;color:inherit}
       </div>
       <span class="xp-n" aria-hidden="true">02</span>
     </article>
-    <article class="xp k-sand" style="--i:2">
+    <article class="rv xp k-sand" style="--i:2">
       <div class="xp-top micro"><span>03 / 04</span><span>Sep 2026 — Now</span><span>AUC, Cairo</span><span class="now">Current</span></div>
       <div class="xp-body">
         <div class="xp-l"><h3>Al Quds Club</h3><p class="xp-role">Co-Head of Events</p></div>
@@ -382,7 +396,7 @@ button{font:inherit;color:inherit}
       </div>
       <span class="xp-n" aria-hidden="true">03</span>
     </article>
-    <article class="xp k-paper" style="--i:3">
+    <article class="rv xp k-paper" style="--i:3">
       <div class="xp-top micro"><span>04 / 04</span><span>Nov 2026</span><span>Cairo, Egypt</span></div>
       <div class="xp-body">
         <div class="xp-l"><h3>NCIMUN</h3><p class="xp-role">Marketing Team Leader</p></div>
@@ -400,7 +414,7 @@ button{font:inherit;color:inherit}
 <!-- ── WORK ── -->
 <section class="sec band-dark" id="work" aria-label="Selected work">
   <div class="sec-h"><h2 class="big split">Selected <span class="it">work</span></h2><span class="micro mute">01 — 06 · hover to preview</span></div>
-  <div class="works">
+  <div class="works ln">
     <a class="wk rv" href="https://dralaahussien.com" target="_blank" rel="noopener" data-img="/work/clinic.webp" data-cap="dralaahussien.com">
       <span class="micro mute">01</span><h3>Clinic platform</h3><p class="desc">Booking site and private staff dashboard for a pediatric practice, delivered for the client through Solven.</p><span class="met live micro"><i></i>Live in production</span><span class="ar">↗</span>
     </a>
@@ -427,24 +441,24 @@ button{font:inherit;color:inherit}
 <section class="sec band-blue" id="build" aria-label="What I bring">
   <div class="sec-h"><h2 class="big split">What I <span class="it">bring.</span></h2><span class="micro mute">Technical depth · people skills</span></div>
   <div class="cols">
-    <div class="col rv"><div class="hdr"><span class="micro mute">01</span><h3>Engineering</h3></div><div class="pv"><canvas data-gen="wave"></canvas></div>
+    <div class="col rv ln"><div class="hdr"><span class="micro mute">01</span><h3>Engineering</h3></div><div class="pv"><canvas data-gen="wave"></canvas></div>
       <ul><li>Embedded C · PIC16F877A</li><li>Enterprise networks · VLANs</li><li>FortiGate · CrowdStrike</li><li>Verilog · ModelSim</li></ul></div>
-    <div class="col rv"><div class="hdr"><span class="micro mute">02</span><h3>Cloud</h3></div><div class="pv"><canvas data-gen="cloud"></canvas></div>
+    <div class="col rv ln"><div class="hdr"><span class="micro mute">02</span><h3>Cloud</h3></div><div class="pv"><canvas data-gen="cloud"></canvas></div>
       <ul><li>Microsoft Azure (AZ-900) · AWS</li><li>Docker · GitHub Actions</li><li>Vercel · Render · Linux</li><li>Production deploys</li></ul></div>
-    <div class="col rv"><div class="hdr"><span class="micro mute">03</span><h3>Automation &amp; AI</h3></div><div class="pv"><canvas data-gen="loop"></canvas></div>
+    <div class="col rv ln"><div class="hdr"><span class="micro mute">03</span><h3>Automation &amp; AI</h3></div><div class="pv"><canvas data-gen="loop"></canvas></div>
       <ul><li>Multi-agent systems · CrewAI</li><li>LangChain · Claude API · n8n</li><li>Python · FastAPI · SQL</li><li>TypeScript · Next.js</li></ul></div>
   </div>
   <div class="soft">
-    <div class="sk rv"><span class="micro mute">04</span><h3>Team building</h3><p>Ran recruiting for the Al Quds Club: screened applicants, scheduled interviews and brought new members in.</p></div>
-    <div class="sk rv"><span class="micro mute">05</span><h3>Communication</h3><p>Presented a telephony brief to Dubizzle’s IT team; IELTS 8.0, working in English and Arabic.</p></div>
-    <div class="sk rv"><span class="micro mute">06</span><h3>Client discovery</h3><p>Turn messy business problems into scoped proposals and architectures at Solven.</p></div>
-    <div class="sk rv"><span class="micro mute">07</span><h3>Leadership</h3><p>Co-head of events at Al Quds and led NCIMUN’s marketing team day to day.</p></div>
+    <div class="sk rv ln"><span class="micro mute">04</span><h3>Team building</h3><p>Ran recruiting for the Al Quds Club: screened applicants, scheduled interviews and brought new members in.</p></div>
+    <div class="sk rv ln"><span class="micro mute">05</span><h3>Communication</h3><p>Presented a telephony brief to Dubizzle’s IT team; IELTS 8.0, working in English and Arabic.</p></div>
+    <div class="sk rv ln"><span class="micro mute">06</span><h3>Client discovery</h3><p>Turn messy business problems into scoped proposals and architectures at Solven.</p></div>
+    <div class="sk rv ln"><span class="micro mute">07</span><h3>Leadership</h3><p>Co-head of events at Al Quds and led NCIMUN’s marketing team day to day.</p></div>
   </div>
 </section>
 
 <!-- ── EDUCATION ── -->
 <section class="sec" id="education" aria-label="Education">
-  <div class="edu rv">
+  <div class="edu rv ln">
     <div><span class="micro mute">Education</span><h3>The American University in Cairo</h3><p>B.Sc. Electronics &amp; Communications Engineering · expected Fall 2028 · Dean's List · 50% merit scholarship</p></div>
     <div class="ebig"><b>3.72</b><span class="micro">GPA / 4.0</span></div>
     <div class="ebig"><b>AZ-900</b><span class="micro">Microsoft Azure Fundamentals</span></div>
@@ -459,7 +473,7 @@ button{font:inherit;color:inherit}
       <h2 class="big split">The one-page <span class="it">version.</span></h2>
       <p>Everything on this site, in the format your hiring team expects: education, experience, projects and skills.</p>
       <div class="row"><a class="btn" href="/cv.pdf" download>Download PDF ↓</a><a class="btn ghost" href="/cv.pdf" target="_blank" rel="noopener">Open in new tab ↗</a></div>
-      <ul class="cv-meta micro"><li><b>3.72</b> GPA</li><li><b>AZ-900</b> certified</li><li><b>4</b> projects</li><li><b>+20</b> 155 157 3750</li></ul>
+      <ul class="cv-meta micro ln"><li><b>3.72</b> GPA</li><li><b>AZ-900</b> certified</li><li><b>4</b> projects</li><li><b>+20</b> 155 157 3750</li></ul>
     </div>
     <div class="cv-stage" id="cvStage">
       <a class="paper" id="paper" href="/cv.pdf" target="_blank" rel="noopener" aria-label="Open the CV PDF">
@@ -478,7 +492,7 @@ button{font:inherit;color:inherit}
 <!-- ── CONTACT ── -->
 <section class="contact" id="contact" aria-label="Contact">
   <h2 class="huge rv" aria-label="Contact">C<canvas id="pixo" width="240" height="240" aria-hidden="true"></canvas>ntact</h2>
-  <div class="cgrid">
+  <div class="cgrid ln">
     <div class="rv"><span class="micro mute">Email</span><br><a class="mail lnk" href="mailto:mohab.badawy12@gmail.com">mohab.badawy12@gmail.com</a></div>
     <div class="rv"><span class="micro mute">Elsewhere</span><br><a class="lnk" href="https://linkedin.com/in/mohab-badawy-auc" target="_blank" rel="noopener">LinkedIn ↗</a><br><a class="lnk" href="https://github.com/mohabbadawy1" target="_blank" rel="noopener">GitHub ↗</a></div>
     <div class="rv"><span class="micro mute">Need something built?</span><br><a class="lnk" href="/hire">Freelance services →</a></div>
@@ -531,7 +545,8 @@ fit();place();addEventListener('resize',()=>{fit();place()});document.fonts&&doc
 if(!reduce){$$('#name .ch').forEach((c,i)=>{c.style.transitionDelay=(.15+i*.045)+'s'});requestAnimationFrame(()=>requestAnimationFrame(()=>nm.classList.add('in')))}else nm.classList.add('in');
 
 /* reveals */
-const rv=$$('.rv,.split');
+const rv=$$('.rv,.split,.ln');
+rv.forEach(e=>{if(e.classList.contains('xp'))return;const sib=[...e.parentElement.children].filter(c=>c.classList.contains('rv'));const k=sib.indexOf(e);if(k>0&&!e.style.transitionDelay)e.style.transitionDelay=Math.min(k,6)*0.08+'s'});
 if(reduce||!('IntersectionObserver' in window))rv.forEach(e=>e.classList.add('show'));
 else{const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('show');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});rv.forEach(e=>io.observe(e));setTimeout(()=>rv.forEach(e=>e.classList.add('show')),6000)}
 
@@ -540,6 +555,10 @@ $$('.num').forEach(el=>{const target=el.dataset.n,dec=(target.split('.')[1]||'')
   const show=v=>el.textContent=v.toFixed(dec);show(reduce?end:0);if(reduce)return;
   const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();const t0=performance.now(),D=1400;
     (function f(now){const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,4);show(end*e);if(k<1)requestAnimationFrame(f)})(t0)},{threshold:.4});io.observe(el)});
+
+/* education figures count up */
+$$('.ebig b').forEach(el=>{const txt=el.textContent,num=parseFloat(txt);if(isNaN(num)||reduce)return;const dec=(txt.split('.')[1]||'').length;el.textContent=(0).toFixed(dec);
+  const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();const t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/1300),e=1-Math.pow(1-k,4);el.textContent=(num*e).toFixed(dec);if(k<1)requestAnimationFrame(f)})(t0)},{threshold:.5});io.observe(el)});
 
 /* ── pixel engine ─────────────────────── */
 function sample(img,cols,rows,fitMode,crop){
@@ -630,6 +649,7 @@ loadImg('data:image/webp;base64,UklGRvxAAABXRUJQVlA4WAoAAAAQAAAAfwIAgwIAQUxQSMQW
     float cell=2.;float bb=bayer(p/cell);float lv=val*4.+(bb-.5)*1.15;
     vec3 dq=lv<.55?cream:lv<1.5?ice:lv<2.6?cob:lv<3.5?deep:navy;
     float halo=smoothstep(edge+.12,edge,r);
+    float fadeY=1.-smoothstep(uRect.y+uRect.w*.55,uRect.y+uRect.w*.74,px.y);halo*=fadeY;
     vec3 col=mix(cream,mix(sm,dq,.5),halo);
     col+=(h(px*.73)-.5)*.03;
     gl_FragColor=vec4(col,1.);
