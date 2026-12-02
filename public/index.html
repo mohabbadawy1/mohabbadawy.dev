@@ -625,7 +625,7 @@ function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onloa
   if(!gl)return;
   const VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
   const FS=`precision highp float;
-  uniform vec2 uRes;uniform float uTime,uHover,uDpr,uIntro,uBurst;uniform vec2 uMouse,uPar;uniform vec4 uRect;uniform sampler2D uImg;uniform vec3 uRip[10];
+  uniform vec2 uRes;uniform float uTime,uHover,uDpr,uIntro,uBurst;uniform vec2 uMouse,uPar;uniform vec4 uRect;uniform sampler2D uImg;uniform vec3 uRip[10];uniform vec3 uClick;
   varying vec2 v;
   float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
   float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}
@@ -636,25 +636,32 @@ function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onloa
     vec2 px=vec2(v.x*uRes.x,(1.-v.y)*uRes.y);
     vec2 disp=vec2(0.);
     for(int i=0;i<10;i++){vec3 r=uRip[i];float age=uTime-r.z;if(age<0.||age>2.6)continue;vec2 d=px-r.xy;float dist=length(d);
-      float rad=age*300.*uDpr;float k=age/2.6;float w=exp(-pow((dist-rad)/(56.*uDpr),2.))*(1.-k)*(1.-k)*smoothstep(0.,.25,age);disp+=d/(dist+1.)*w*(8.+uBurst*14.)*uDpr;}
+      float rad=age*300.*uDpr;float k=age/2.6;float w=exp(-pow((dist-rad)/(56.*uDpr),2.))*(1.-k)*(1.-k)*smoothstep(0.,.25,age);disp+=d/(dist+1.)*w*8.*uDpr;}
     vec2 p=px+disp;
     float m=min(uRes.x,uRes.y);
     vec2 c=vec2(uRect.x+uRect.z*.5,uRect.y+uRect.w*.38)-uPar*26.*uDpr;
     vec2 q=(p-c)/m;
     float t=uTime*.7;
-    float ang=atan(q.y,q.x)+uBurst*uBurst*1.8,r=length(q*vec2(1.,1.08));
+    float ang=atan(q.y,q.x),r=length(q*vec2(1.,1.08));
     float nn=fbm(q*2.4+vec2(t*.035,-t*.025));
     float petals=.045*sin(ang*6.+t*.22+nn*5.)+.03*sin(ang*11.-t*.31+nn*3.)+.02*sin(ang*17.+t*.5);
-    float edge=(.43+petals*(1.+uBurst*1.5)+(nn-.5)*.16)*(.15+.85*uIntro)*(1.+uHover*.07+uBurst*.22);
+    float edge=(.43+petals+(nn-.5)*.16)*(.15+.85*uIntro)*(1.+uHover*.07+uBurst*.16);
     float core=smoothstep(edge,edge-.33,r);
     float swirl=fbm(vec2(ang*1.6+t*(.05+uHover*.12),r*3.-t*(.12+uHover*.25))+nn);
-    float val=clamp(core*(.62+.75*swirl)+core*uBurst*.35,0.,1.);
+    float val=clamp(core*(.62+.75*swirl)+core*uBurst*.2,0.,1.);
     vec3 cream=vec3(.937,.922,.89),ice=vec3(.80,.85,1.),cob=vec3(.169,.349,1.),deep=vec3(.06,.16,.62),navy=vec3(.035,.08,.28);
     vec3 sm=mix(cream,ice,smoothstep(.02,.3,val));sm=mix(sm,cob,smoothstep(.32,.68,val));sm=mix(sm,deep,smoothstep(.68,.9,val));sm=mix(sm,navy,smoothstep(.9,1.,val));
     float bb=bayer(floor(px/(2.*uDpr)));
     float halo=smoothstep(edge+.12,edge,r);
     float fadeY=1.-smoothstep(uRect.y+uRect.w*.55,uRect.y+uRect.w*.74,px.y);halo*=fadeY;
     vec3 col=mix(cream,sm,halo);col+=(bb-.5)*.07*halo;
+    float ca=uTime-uClick.z;
+    if(ca>0.&&ca<2.2){float cd=length(px-uClick.xy)/uDpr;float k=ca/2.2;float rr=ca*520.;
+      float ring=exp(-pow((cd-rr)/(26.+ca*40.),2.))*pow(1.-k,2.);
+      float inner=exp(-pow(cd/(60.+ca*260.),2.))*pow(1.-k,3.)*.5;
+      vec3 glow=mix(vec3(1.),ice,.35);
+      col=mix(col,glow,clamp(ring*.75+inner*.6,0.,1.)*(.35+.65*halo));
+      col=mix(col,cob,ring*.25*(1.-halo)*(1.-k));}
     col+=(h(floor(px/uDpr))-.5)*.025;
     gl_FragColor=vec4(col,1.);
   }`;
@@ -663,7 +670,7 @@ function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onloa
   const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
   const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
   const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-  const U={};['uRes','uTime','uHover','uDpr','uMouse','uRect','uImg','uRip','uIntro','uPar','uBurst'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+  const U={};['uRes','uTime','uHover','uDpr','uMouse','uRect','uImg','uRip','uIntro','uPar','uBurst','uClick'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
   document.documentElement.classList.add('gl-on');let ready=true;
   let dpr=.5,W=0,H=0,rect=[0,0,1,1];
   function size(){dpr=Math.min(devicePixelRatio||1,1)*.75;const r=hero.getBoundingClientRect();W=cv.width=Math.round(r.width*dpr);H=cv.height=Math.round(r.height*dpr);
@@ -672,18 +679,18 @@ function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onloa
   const rip=new Float32Array(30).fill(-99);let ri=0,last=0,t0=performance.now();
   const now=()=>(performance.now()-t0)/1000;
   function addRip(x,y){rip[ri*3]=x*dpr;rip[ri*3+1]=y*dpr;rip[ri*3+2]=now();ri=(ri+1)%10}
-  let burst=0,mx=-9999,my=-9999,hov=0,hovT=0,lx=0,ly=0,parX=0,parY=0,parTX=0,parTY=0,introT0=-1;
+  let click=[-1e4,-1e4,-99],burst=0,mx=-9999,my=-9999,hov=0,hovT=0,lx=0,ly=0,parX=0,parY=0,parTX=0,parTY=0,introT0=-1;
   hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;parTX=(mx/r.width-.5)*2;parTY=(my/r.height-.5)*2;
     const pr=ph.getBoundingClientRect();hovT=(e.clientX>pr.left&&e.clientX<pr.right&&e.clientY>pr.top&&e.clientY<pr.bottom)?1:0;
     const tt=now(),dd=Math.hypot(mx-lx,my-ly);if(!reduce&&tt-last>.22&&dd>40){addRip(mx,my);last=tt;lx=mx;ly=my}},{passive:true});
   hero.addEventListener('pointerleave',()=>{hovT=0});
-  hero.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;burst=1;addRip(x,y);if(!reduce){setTimeout(()=>addRip(x,y),140);setTimeout(()=>addRip(x,y),300)}});
+  hero.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;burst=1;click=[x*dpr,y*dpr,now()];addRip(x,y)});
   let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(hero);
   let amb=0;
   function frame(){requestAnimationFrame(frame);if(!ready||!vis)return;const t=reduce?8:now();
     if(!reduce&&t-amb>6){amb=t;addRip(rect[0]/dpr+rect[2]/dpr*.5,rect[1]/dpr+rect[3]/dpr*.38)}
-    hov+=(hovT-hov)*.05;burst*=.955;parX+=(parTX-parX)*.06;parY+=(parTY-parY)*.06;if(!reduce){ph.style.setProperty('--px',(parX*10).toFixed(2)+'px');ph.style.setProperty('--py',(parY*6).toFixed(2)+'px')}if(introT0<0)introT0=t;const ik=reduce?1:Math.min(1,(t-introT0)/1.7),intro=1-Math.pow(1-ik,3);
-    gl.viewport(0,0,W,H);gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uTime,t);gl.uniform1f(U.uHover,hov);gl.uniform1f(U.uDpr,dpr);gl.uniform1f(U.uIntro,intro);gl.uniform1f(U.uBurst,burst);gl.uniform2f(U.uPar,reduce?0:parX,reduce?0:parY);
+    hov+=(hovT-hov)*.05;burst*=.965;parX+=(parTX-parX)*.06;parY+=(parTY-parY)*.06;if(!reduce){ph.style.setProperty('--px',(parX*10).toFixed(2)+'px');ph.style.setProperty('--py',(parY*6).toFixed(2)+'px')}if(introT0<0)introT0=t;const ik=reduce?1:Math.min(1,(t-introT0)/1.7),intro=1-Math.pow(1-ik,3);
+    gl.viewport(0,0,W,H);gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uTime,t);gl.uniform1f(U.uHover,hov);gl.uniform1f(U.uDpr,dpr);gl.uniform1f(U.uIntro,intro);gl.uniform1f(U.uBurst,burst);gl.uniform3f(U.uClick,click[0],click[1],click[2]);gl.uniform2f(U.uPar,reduce?0:parX,reduce?0:parY);
     gl.uniform2f(U.uMouse,mx*dpr,my*dpr);gl.uniform4f(U.uRect,rect[0],rect[1],rect[2],rect[3]);gl.uniform3fv(U.uRip,rip);gl.uniform1i(U.uImg,0);
     gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
   frame();
