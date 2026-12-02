@@ -1,0 +1,33 @@
+# Mohab Badawy
+
+> Electronics and Communications Engineering student at The American University in Cairo (AUC), class of 2028, GPA 3.72 (Dean's List). Builds end to end across embedded systems, enterprise networks, cloud and multi-agent AI. Microsoft Azure certified (AZ-900). Based in Cairo, Egypt.
+
+## Profile
+- Name: Mohab Ayman Badawy
+- Education: B.Sc. Electronics & Communications Engineering, The American University in Cairo, expected Fall 2028. GPA 3.72/4.0, Dean's List, 50% merit scholarship.
+- Certifications: Microsoft Certified Azure Fundamentals (AZ-900); IELTS Academic 8.0.
+- Languages: English, Arabic.
+- Interests: technology consulting, cloud, AI and automation engineering.
+
+## Experience
+- Solven, Solutions Lead (founding team), Jul 2026 – present: student-run tech venture for SMEs in Egypt and the GCC. Shipped a live booking platform and staff dashboard for a pediatric clinic; led discovery and wrote the technical proposal and architecture for a courier and marketplace platform; designed a multi-agent AI architecture.
+- Dubizzle, Information Technology Intern, Jul 2026: enterprise network topology design (redundant core, firewalls, VLANs, out-of-band management), firewall and switch recovery, CrowdStrike and Fortinet, telephony and SIP-trunking comparison brief.
+- Al Quds Club (AUC), Co-Head of Events, Sep 2026 – present. NCIMUN, Marketing Team Leader, Nov 2026.
+- Earlier: SIAC Construction (Engineering Intern, 2023), QNB Alahli (Banking Intern, 2023).
+
+## Projects
+- CodeSentinel: three AI agents (researcher, coder, QA) that turn a GitHub repo into a tested pull request, validated in a Docker sandbox. https://github.com/mohabbadawy1/CodeSentinel
+- Solven Operational Control Engine: routes operational issues to auto-resolution, approval or escalation with an audit trail; 171 automated tests. https://github.com/mohabbadawy1/solven-operational-control-engine
+- Nudge: study-planning web app (co-founder) with Canvas LMS sync. https://studynudge.app
+- Traffic-light controller: PIC16F877A in C, state machine, 7-segment countdown, UART logging.
+
+## Skills
+Python, C, C++, TypeScript, SQL; Azure, AWS, Docker, GitHub Actions, Vercel, Render; CrewAI, LangChain, Claude API, n8n, FastAPI; VLANs, switching and routing, FortiGate, CrowdStrike; Verilog, PIC16F877A.
+
+## Links
+- Website: https://mohabbadawy.dev
+- CV (PDF): https://mohabbadawy.dev/cv.pdf
+- Freelance services: https://mohabbadawy.dev/hire
+- LinkedIn: https://linkedin.com/in/mohab-badawy-auc
+- GitHub: https://github.com/mohabbadawy1
+- Contact details are on the website and in the CV.
