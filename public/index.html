@@ -646,25 +646,19 @@ function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onloa
     vec2 c=uCen-uPar*20.*uDpr;
     vec2 q=(p-c)/uSize;
     float t=uTime*.7;
+    float me=uLine*uLine*(3.-2.*uLine);
+    float xc=(.15*sin(q.y*1.9+uPhase)+.06*sin(q.y*4.3-uPhase*1.2+t*.4))*me;
+    q=vec2((q.x-xc)*(1.+me*12.),q.y/(1.+me*5.5));
     float ang=atan(q.y,q.x),r=length(q*vec2(1.,1.08));
     float nn=fbm(q*2.4+vec2(t*.035,-t*.025));
     float petals=.045*sin(ang*6.+t*.22+nn*5.)+.03*sin(ang*11.-t*.31+nn*3.)+.02*sin(ang*17.+t*.5);
-    float edge=(.43+petals+(nn-.5)*.16)*(.15+.85*uIntro)*(1.+uHover*.07)*(1.-uLine*.93);
+    float edge=(.43+petals*(1.-me*.6)+(nn-.5)*.16)*(.15+.85*uIntro)*(1.+uHover*.07);
     float core=smoothstep(edge,edge-.33,r);
     float swirl=fbm(vec2(ang*1.6+t*(.05+uHover*.12),r*3.-t*(.12+uHover*.25))+nn);
     float val=clamp(core*(.62+.75*swirl),0.,1.);
-    /* the line: a natural, flowing thread through the bloom's centre */
-    float Y=q.y,X=q.x;
-    float xc=.16*sin(Y*2.1+uPhase)+.07*sin(Y*4.7-uPhase*1.3+t*.5)+(fbm(vec2(Y*1.3+uPhase*.3,t*.12))-.5)*.22;
-    float dl=abs(X-xc)*(1.+.25*abs(Y));
-    float th=mix(.01,.045,exp(-Y*Y*.9))*uLine;
-    float lcore=smoothstep(th+.012,th*.35,dl)*step(.001,uLine);
-    float lglow=exp(-dl*dl/(th*th*14.+1e-5))*uLine;
-    float valL=clamp(lcore*.95+lglow*.45,0.,1.);
-    val=max(val,valL);
     val*=mix(.68,1.,uAmt);
     vec3 cream=vec3(.937,.922,.89),ice=vec3(.80,.85,1.),cob=vec3(.169,.349,1.),deep=vec3(.06,.16,.62),navy=vec3(.035,.08,.28),ink=vec3(.067,.067,.063);
-    float halo=max(smoothstep(edge+.12,edge,r),clamp(lcore+lglow*.9,0.,1.))*mix(.8,1.,uAmt);
+    float halo=smoothstep(edge+.12,edge,r)*mix(.8,1.,uAmt);
     float bot=uFade.y+uFade.w;float hx=1.-smoothstep(uFade.z*.5+40.*uDpr,uFade.z*.5+180.*uDpr,abs(px.x-(uFade.x+uFade.z*.5)));
     float kill=smoothstep(uFade.y+uFade.w*.55,uFade.y+uFade.w*.74,px.y)*(1.-smoothstep(bot,bot+260.*uDpr,px.y))*hx;halo*=1.-kill;
     float inD=inRect(px,uDark),inB=inRect(px,uBlue)*(1.-inD);
@@ -711,7 +705,7 @@ function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onloa
     const r=stops[i].el.getBoundingClientRect(),pg=Math.min(1,Math.max(0,(mid-r.top)/Math.max(1,r.height)));
     const A=stops[i].at();if(i===stops.length-1)return A;const B=stops[i+1].at();
     let k=(pg-.62)/.38;k=Math.min(1,Math.max(0,k));k=k*k*(3-2*k);return [A[0]+(B[0]-A[0])*k,A[1]+(B[1]-A[1])*k,A[2]+(B[2]-A[2])*k]}
-  let cx=0,cy=0,cs=0,vx=0,vy=0,vS=0,started=false,sv=0,lastY=scrollY,line=0,phase=0,lastScrollT=-9;
+  let cx=0,cy=0,cs=0,vx=0,vy=0,vS=0,started=false,sv=0,lastY=scrollY,line=0,lineV=0,phase=0,lastScrollT=-9;
   let click=[-1e4,-1e4,-99],mx=-9999,my=-9999,hov=0,hovT=0,lx=0,ly=0,parX=0,parY=0,parTX=0,parTY=0,introT0=-1;
   addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;
     const inHero=scrollY<vh;if(inHero){parTX=(mx/vw-.5)*2;parTY=(my/vh-.5)*2}else{parTX=parTY=0}
@@ -726,7 +720,7 @@ function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onloa
     const T=target();if(!started){cx=T[0];cy=T[1];cs=T[2];started=true}
     if(reduce){cx=T[0];cy=T[1];cs=T[2]}else{vx=vx*.78+(T[0]-cx)*.03;vy=vy*.78+(T[1]-cy)*.03;vS=vS*.78+(T[2]-cs)*.03;cx+=vx;cy+=vy;cs+=vS}
     const dy=scrollY-lastY;lastY=scrollY;sv+=(Math.min(1,Math.abs(dy)/60)-sv)*.08;if(Math.abs(dy)>.5)lastScrollT=t;phase+=dy*.0045;
-    const lt=(!reduce&&t-lastScrollT<.22)?1:0;line+=(lt-line)*(lt>line?.12:.045);
+    const lt=(!reduce&&t-lastScrollT<.25)?1:0;const kk=lt>line?.018:.009;lineV=lineV*.86+(lt-line)*kk;line=Math.min(1,Math.max(0,line+lineV));
     if(!reduce&&scrollY<vh*.5&&t-amb>6){amb=t;addRip(cx,cy)}
     hov+=(hovT-hov)*.05;parX+=(parTX-parX)*.06;parY+=(parTY-parY)*.06;if(!reduce){ph.style.setProperty('--px',(parX*10).toFixed(2)+'px');ph.style.setProperty('--py',(parY*6).toFixed(2)+'px')}
     if(introT0<0)introT0=t;const ik=reduce?1:Math.min(1,(t-introT0)/1.7),intro=1-Math.pow(1-ik,3);
