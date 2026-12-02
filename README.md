@@ -2,7 +2,7 @@
 
 Mohab Badawy's personal site: four AI agents build the page live, a robot companion gives the tour and answers questions, and the contact form runs as a workflow.
 
-- `public/index.html` is the CV site at `/` (one hand-built page, photo inlined). The page is "The Badawy Edition": a newspaper about Mohab (front page, Selected Work with ink diagrams, Inside Solven interview, The Record, Classifieds for skills, Letters for contact).
+- `public/index.html` is the CV site at `/` (one hand-built page, photo inlined). The page uses the same world as /hire (four AI agents build the page), turned down for recruiters: each section is built once as it scrolls into view, then the agents rest in a dock with a skip/replay button.
 - `public/cv.pdf` is the downloadable one-page CV and `public/cv-preview.webp` its preview image. Replace both together when the CV changes.
 - `public/hire.html` is the freelance site at `/hire` (the AI-agent "site builds itself" page).
 - `app/api/ask` is the chat agent. It calls the Claude API with the facts in `lib/facts.ts`.
