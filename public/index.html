@@ -196,7 +196,8 @@ button{font:inherit;color:inherit}
 .bigmq-t{display:flex;align-items:center;gap:40px;width:max-content;will-change:transform}
 .bigmq span{font:600 clamp(64px,10vw,170px)/1 var(--disp);letter-spacing:-.04em;white-space:nowrap;font-variation-settings:'opsz' 96}
 .bigmq span.o{color:var(--bg);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;letter-spacing:-.03em}
-.bigmq i{font-style:normal;font-size:clamp(40px,5vw,80px);color:var(--blue);display:inline-block;animation:spin 8s linear infinite}
+.bigmq i{display:inline-block;width:clamp(36px,4.6vw,72px);height:clamp(36px,4.6vw,72px);color:var(--blue);animation:spin 8s linear infinite;flex:none}
+.bigmq i svg{display:block;width:100%;height:100%}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* bands */
 .band-dark{background:#111110;color:#EFEBE3;margin-top:80px;padding-bottom:120px}
@@ -415,7 +416,7 @@ button{font:inherit;color:inherit}
 </section>
 
 <!-- ── BIG MARQUEE ── -->
-<div class="bigmq" aria-hidden="true"><div class="bigmq-t" id="bigmq"><span>Engineer</span><i>✳</i><span class="o">Builder</span><i>✳</i><span>Solutions Lead</span><i>✳</i><span class="o">Problem solver</span><i>✳</i><span>Engineer</span><i>✳</i><span class="o">Builder</span><i>✳</i><span>Solutions Lead</span><i>✳</i><span class="o">Problem solver</span><i>✳</i></div></div>
+<div class="bigmq" aria-hidden="true"><div class="bigmq-t" id="bigmq"><span>Engineer</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></i><span class="o">Builder</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></i><span>Solutions Lead</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></i><span class="o">Problem solver</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></i><span>Engineer</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></i><span class="o">Builder</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></i><span>Solutions Lead</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></i><span class="o">Problem solver</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></i></div></div>
 
 <!-- ── WORK ── -->
 <section class="sec band-dark" id="work" aria-label="Selected work">
