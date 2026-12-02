@@ -694,17 +694,17 @@ function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onloa
   const stops=[
     {el:hero,at:()=>{const r=ph.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height*.38,Math.min(vw,vh)]}},
     {el:$('#experience'),at:()=>[vw*(mobile()?.8:.86),vh*.58,Math.min(vw,vh)*(mobile()?.8:.62)]},
-    {el:$('.bigmq'),at:()=>[vw*.5,vh*.5,Math.min(vw,vh)*.55]},
+    {el:$('.bigmq'),at:()=>[vw*(mobile()?.78:.82),vh*.5,Math.min(vw,vh)*.55]},
     {el:$('#work'),at:()=>[vw*(mobile()?.75:.8),vh*.66,Math.min(vw,vh)*.72]},
-    {el:$('#build'),at:()=>[vw*(mobile()?.25:.14),vh*.32,Math.min(vw,vh)*.62]},
+    {el:$('#build'),at:()=>[vw*(mobile()?.78:.84),vh*.3,Math.min(vw,vh)*.6]},
     {el:$('#education'),at:()=>[vw*.84,vh*.5,Math.min(vw,vh)*.5]},
     {el:$('#resume'),at:()=>{const r=$('#paper').getBoundingClientRect();return mobile()?[vw*.7,vh*.5,Math.min(vw,vh)*.7]:[r.left+r.width/2,Math.min(Math.max(r.top+r.height/2,vh*.25),vh*.75),Math.min(vw,vh)*.78]}},
     {el:$('#contact'),at:()=>[vw*(mobile()?.75:.8),vh*.4,Math.min(vw,vh)*.66]}
   ].filter(s=>s.el);
-  function target(){const mid=vh/2;let i=0;for(let k=0;k<stops.length;k++){if(stops[k].el.getBoundingClientRect().top<=mid)i=k}
-    const r=stops[i].el.getBoundingClientRect(),pg=Math.min(1,Math.max(0,(mid-r.top)/Math.max(1,r.height)));
-    const A=stops[i].at();if(i===stops.length-1)return A;const B=stops[i+1].at();
-    let k=(pg-.62)/.38;k=Math.min(1,Math.max(0,k));k=k*k*(3-2*k);return [A[0]+(B[0]-A[0])*k,A[1]+(B[1]-A[1])*k,A[2]+(B[2]-A[2])*k]}
+  function target(){const mid=vh/2;const cs_=stops.map(st=>{const r=st.el.getBoundingClientRect();return r.top+Math.min(r.height,vh)/2});
+    if(mid<=cs_[0])return stops[0].at();for(let k=0;k<stops.length-1;k++){if(mid<=cs_[k+1]){let u=(mid-cs_[k])/Math.max(1,cs_[k+1]-cs_[k]);u=Math.min(1,Math.max(0,u));u=u*u*u*(u*(u*6-15)+10);
+      const A=stops[k].at(),B=stops[k+1].at();return [A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u,A[2]+(B[2]-A[2])*u]}}
+    return stops[stops.length-1].at()}
   let cx=0,cy=0,cs=0,vx=0,vy=0,vS=0,started=false,sv=0,lastY=scrollY,line=0,lineV=0,phase=0,lastScrollT=-9;
   let click=[-1e4,-1e4,-99],mx=-9999,my=-9999,hov=0,hovT=0,lx=0,ly=0,parX=0,parY=0,parTX=0,parTY=0,introT0=-1;
   addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;
@@ -718,7 +718,7 @@ function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onloa
   const dark=$('#work'),blue=$('#build');
   function frame(){requestAnimationFrame(frame);const t=reduce?8:now();
     const T=target();if(!started){cx=T[0];cy=T[1];cs=T[2];started=true}
-    if(reduce){cx=T[0];cy=T[1];cs=T[2]}else{vx=vx*.78+(T[0]-cx)*.03;vy=vy*.78+(T[1]-cy)*.03;vS=vS*.78+(T[2]-cs)*.03;cx+=vx;cy+=vy;cs+=vS}
+    if(reduce){cx=T[0];cy=T[1];cs=T[2]}else{const dtp=Math.min(.05,Math.max(0,t-(vx||t)));vx=t;const f=1-Math.exp(-dtp/.55);cx+=(T[0]-cx)*f;cy+=(T[1]-cy)*f;cs+=(T[2]-cs)*f}
     const dy=scrollY-lastY;lastY=scrollY;sv+=(Math.min(1,Math.abs(dy)/60)-sv)*.08;if(Math.abs(dy)>.5)lastScrollT=t;phase+=dy*.0045;
     const lt=(!reduce&&t-lastScrollT<.25)?1:0;const dt=Math.min(.05,Math.max(0,t-(lineV||t)));lineV=t;const tau=lt>line?.42:.32;line+=(lt-line)*(1-Math.exp(-dt/tau));
     if(!reduce&&scrollY<vh*.5&&t-amb>6){amb=t;addRip(cx,cy)}
