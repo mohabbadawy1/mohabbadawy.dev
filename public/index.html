@@ -250,6 +250,10 @@ button{font:inherit;color:inherit}
 .sk:hover{transform:translateY(-6px)}
 .sk h3{font:600 clamp(26px,2.4vw,36px)/1 var(--disp);letter-spacing:-.035em;margin:14px 0 12px}
 .sk p{font-size:15px;color:#E6ECFF;line-height:1.5}
+.bl{position:relative;overflow:hidden}
+.bl>.bloom-bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.6s var(--ease)}
+.bl>.bloom-bg.on{opacity:1}
+.bl>*:not(.bloom-bg):not(.peek){position:relative;z-index:1}
 /* reveals */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform 1s var(--ease)}
 .js .rv.show{opacity:1;transform:none}
@@ -419,7 +423,8 @@ button{font:inherit;color:inherit}
 <div class="bigmq" aria-hidden="true"><div class="bigmq-t" id="bigmq"><span>Engineer</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></i><span class="o">Builder</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></i><span>Solutions Lead</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></i><span class="o">Problem solver</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></i><span>Engineer</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></i><span class="o">Builder</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></i><span>Solutions Lead</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></i><span class="o">Problem solver</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></i></div></div>
 
 <!-- ── WORK ── -->
-<section class="sec band-dark" id="work" aria-label="Selected work">
+<section class="sec band-dark bl" id="work" aria-label="Selected work" data-bloom="dark" data-bx=".86" data-by=".82" data-bs=".55">
+  <canvas class="bloom-bg" aria-hidden="true"></canvas>
   <div class="sec-h"><h2 class="big split">Selected <span class="it">work</span></h2><span class="micro mute">01 — 06 · hover to preview</span></div>
   <div class="works ln">
     <a class="wk rv" href="https://dralaahussien.com" target="_blank" rel="noopener" data-img="/work/clinic.webp" data-cap="dralaahussien.com">
@@ -445,7 +450,8 @@ button{font:inherit;color:inherit}
 </section>
 
 <!-- ── WHAT I BRING ── -->
-<section class="sec band-blue" id="build" aria-label="What I bring">
+<section class="sec band-blue bl" id="build" aria-label="What I bring" data-bloom="blue" data-bx=".9" data-by=".12" data-bs=".42">
+  <canvas class="bloom-bg" aria-hidden="true"></canvas>
   <div class="sec-h"><h2 class="big split">What I <span class="it">bring.</span></h2><span class="micro mute">Technical depth · people skills</span></div>
   <div class="cols">
     <div class="col rv ln"><div class="hdr"><span class="micro mute">01</span><h3>Engineering</h3></div><div class="pv"><canvas data-gen="wave"></canvas></div>
@@ -473,7 +479,8 @@ button{font:inherit;color:inherit}
 </section>
 
 <!-- ── RÉSUMÉ ── -->
-<section class="sec" id="resume" aria-label="Résumé">
+<section class="sec bl" id="resume" aria-label="Résumé" data-bloom="light" data-bx=".72" data-by=".5" data-bs=".5">
+  <canvas class="bloom-bg" aria-hidden="true"></canvas>
   <div class="cvwrap">
     <div class="cv-copy">
       <span class="micro mute">Résumé · 1 page · PDF</span>
@@ -497,7 +504,8 @@ button{font:inherit;color:inherit}
 </section>
 
 <!-- ── CONTACT ── -->
-<section class="contact" id="contact" aria-label="Contact">
+<section class="contact bl" id="contact" aria-label="Contact" data-bloom="light" data-bx=".82" data-by=".42" data-bs=".44">
+  <canvas class="bloom-bg" aria-hidden="true"></canvas>
   <h2 class="huge rv">Let’s talk<span class="sq" aria-hidden="true"></span></h2>
   <div class="cgrid ln">
     <div class="rv"><span class="micro mute">Email</span><br><a class="mail lnk" href="mailto:mohab.badawy12@gmail.com">mohab.badawy12@gmail.com</a><br><br><span class="micro mute">Phone</span><br><a class="mail lnk" href="tel:+201551573750">+20 155 157 3750</a></div>
@@ -763,6 +771,53 @@ if(fine&&!reduce){const cur=$('#cur'),ring=$('#ring'),ct=$('#curT');let x=innerW
     ring.style.transform='translate('+rx+'px,'+ry+'px) rotate('+ang+'deg) scale('+(1+sp)+','+(1-sp*.6)+') rotate('+(-ang)+'deg)';
     requestAnimationFrame(f)})();
   const st=document.createElement('style');st.textContent='html,a,button,canvas,.paper,input,.wk{cursor:none}';document.head.appendChild(st)}
+
+
+/* ── the bloom, echoed through the site: same shader, tuned per section ── */
+(function(){
+  const hosts=$$('.bl');if(!hosts.length)return;
+  const FS2=`precision highp float;uniform vec2 uRes,uC,uM;uniform float uT,uS,uMode,uIn,uSeed;uniform vec3 uRip[6];varying vec2 v;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}
+  float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
+  float b2(vec2 a){a=floor(a);return fract(dot(a,vec2(.5,a.y*.75)));}float bayer(vec2 a){return b2(.5*a)*.25+b2(a);}
+  void main(){vec2 px=vec2(v.x*uRes.x,(1.-v.y)*uRes.y);vec2 disp=vec2(0.);
+    for(int i=0;i<6;i++){vec3 r=uRip[i];float age=uT-r.z;if(age<0.||age>2.6)continue;vec2 d=px-r.xy;float dist=length(d);float k=age/2.6;
+      float w=exp(-pow((dist-age*150.)/28.,2.))*(1.-k)*(1.-k)*smoothstep(0.,.25,age);disp+=d/(dist+1.)*w*4.;}
+    vec2 p=px+disp;float t=uT*.7+uSeed;vec2 c=uC+(uM-uC)*.04;
+    vec2 q=(p-c)/uS;float ang=atan(q.y,q.x),r=length(q);float nn=fbm(q*2.4+vec2(t*.035,-t*.025)+uSeed);
+    float petals=.045*sin(ang*6.+t*.22+nn*5.)+.03*sin(ang*11.-t*.31+nn*3.)+.02*sin(ang*17.+t*.5);
+    float edge=(.43+petals+(nn-.5)*.16)*(.2+.8*uIn);float core=smoothstep(edge,edge-.33,r);
+    float sw=fbm(vec2(ang*1.6+t*.05,r*3.-t*.12)+nn);float val=clamp(core*(.62+.75*sw),0.,1.);
+    float halo=smoothstep(edge+.12,edge,r);vec3 col;
+    vec3 cream=vec3(.937,.922,.89),ice=vec3(.80,.85,1.),cob=vec3(.169,.349,1.),deep=vec3(.06,.16,.62),navy=vec3(.035,.08,.28);
+    if(uMode<.5){vec3 sm=mix(cream,ice,smoothstep(.02,.3,val));sm=mix(sm,cob,smoothstep(.32,.68,val));sm=mix(sm,deep,smoothstep(.68,.9,val));sm=mix(sm,navy,smoothstep(.9,1.,val));col=mix(cream,sm,halo*.85);}
+    else if(uMode<1.5){vec3 bg=vec3(.067,.067,.063);vec3 sm=mix(bg,navy,smoothstep(.02,.3,val));sm=mix(sm,deep,smoothstep(.3,.6,val));sm=mix(sm,cob,smoothstep(.6,.9,val));sm=mix(sm,ice*.9,smoothstep(.92,1.,val));col=mix(bg,sm,halo*.9);}
+    else{vec3 bg=cob;vec3 sm=mix(bg,vec3(.36,.52,1.),smoothstep(.02,.35,val));sm=mix(sm,ice,smoothstep(.4,.8,val));sm=mix(sm,vec3(1.),smoothstep(.85,1.,val));col=mix(bg,sm,halo*.75);}
+    col+=(bayer(floor(px/1.5))-.5)*.05*halo;col+=(h(floor(px))-.5)*.02;gl_FragColor=vec4(col,1.);}`;
+  const VS2='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+  hosts.forEach((host,hi)=>{
+    const cv=host.querySelector('.bloom-bg');if(!cv)return;const gl=cv.getContext('webgl',{antialias:false});if(!gl)return;
+    const mk=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null};
+    const vs=mk(gl.VERTEX_SHADER,VS2),fs=mk(gl.FRAGMENT_SHADER,FS2);if(!vs||!fs)return;
+    const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
+    const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    const lc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lc);gl.vertexAttribPointer(lc,2,gl.FLOAT,false,0,0);
+    const U={};['uRes','uC','uM','uT','uS','uMode','uIn','uSeed','uRip'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+    const mode={light:0,dark:1,blue:2}[host.dataset.bloom]||0,bx=+host.dataset.bx,by=+host.dataset.by,bs=+host.dataset.bs;
+    const sc=.5;let W=0,H=0,lastW=0;function size(){const r=host.getBoundingClientRect();if(Math.abs(r.width-lastW)<2&&W)return;lastW=r.width;W=cv.width=Math.round(r.width*sc);H=cv.height=Math.round(r.height*sc)}
+    size();addEventListener('resize',()=>{lastW=0;size()});
+    const rip=new Float32Array(18).fill(-99);let ri=0,lastR=0,mx=bx*W,my=by*H,tmx=mx,tmy=my;const t0=performance.now();const now=()=>(performance.now()-t0)/1000;
+    host.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=host.getBoundingClientRect();tmx=(e.clientX-r.left)*sc;tmy=(e.clientY-r.top)*sc;
+      const tt=now();if(!reduce&&tt-lastR>.3){rip[ri*3]=tmx;rip[ri*3+1]=tmy;rip[ri*3+2]=tt;ri=(ri+1)%6;lastR=tt}},{passive:true});
+    let vis=false,inT=-1;new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){cv.classList.add('on');if(inT<0)inT=now()}},{rootMargin:'100px'}).observe(host);
+    (function f(){requestAnimationFrame(f);if(!vis)return;const t=reduce?6:now();mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
+      if(host.offsetHeight*sc-H>4)size();
+      const ik=reduce?1:Math.min(1,(t-inT)/2),intro=1-Math.pow(1-ik,3);
+      gl.viewport(0,0,W,H);gl.uniform2f(U.uRes,W,H);gl.uniform2f(U.uC,bx*W,by*H);gl.uniform2f(U.uM,mx,my);gl.uniform1f(U.uT,t);gl.uniform1f(U.uS,Math.min(W,H*1.6)*bs);
+      gl.uniform1f(U.uMode,mode);gl.uniform1f(U.uIn,intro);gl.uniform1f(U.uSeed,hi*7.3);gl.uniform3fv(U.uRip,rip);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)})();
+  });
+})();
 
 /* assistant */
 const ask=$('#ask'),btn=$('#askBtn'),msgs=$('#msgs'),hist=[];
