@@ -58,9 +58,10 @@ button{font:inherit;color:inherit}
 
 /* ── hero ─────────────────────────────── */
 .hero{position:relative;min-height:max(100svh,720px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad);overflow:hidden}
-#gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
-.photo{position:absolute;z-index:1;left:50%;bottom:120px;height:min(76vh,720px);width:auto;transform:translateX(-50%);pointer-events:none}
-.gl-on .photo{opacity:0}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;image-rendering:pixelated}
+.photo{position:absolute;z-index:1;left:50%;bottom:120px;height:min(76vh,720px);width:auto;transform:translate3d(calc(-50% + var(--px,0px)),var(--py,0px),0);pointer-events:none;-webkit-mask-image:linear-gradient(#000 78%,transparent 99%);mask-image:linear-gradient(#000 78%,transparent 99%);will-change:transform}
+.js .photo{clip-path:inset(100% 0 0 0);animation:reveal 1.5s .25s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes reveal{to{clip-path:inset(0 0 0 0)}}
 .hero{background:radial-gradient(60% 55% at 50% 48%,#C9D6FF 0%,#8EA8FF 30%,rgba(43,89,255,.35) 55%,transparent 75%),var(--bg)}
 .gl-on .hero{background:var(--bg)}
 .side{position:absolute;left:var(--pad);top:38%;display:grid;gap:26px;z-index:2}
@@ -186,6 +187,7 @@ button{font:inherit;color:inherit}
 .k-ink li:before{background:var(--blue);opacity:1}
 .xp-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .xp-tags span{padding:6px 9px;border:1px solid currentColor;border-radius:2px;opacity:.75}
+.xp:after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none;border-radius:inherit}
 .xp-n{position:absolute;right:-.04em;top:-.18em;font:700 clamp(160px,22vw,340px)/1 var(--disp);letter-spacing:-.06em;opacity:.07;pointer-events:none}
 .earlier{margin-top:8px;display:flex;gap:16px;flex-wrap:wrap}
 /* big marquee */
@@ -236,6 +238,11 @@ button{font:inherit;color:inherit}
 .cur.link{width:34px;height:34px;margin:-17px 0 0 -17px;background:rgba(43,89,255,.25)}
 @media (pointer:coarse){.cur{display:none}}
 
+.soft{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:72px}
+.sk{border-top:1px solid #fff;padding-top:18px;transition:transform .5s var(--ease)}
+.sk:hover{transform:translateY(-6px)}
+.sk h3{font:600 clamp(26px,2.4vw,36px)/1 var(--disp);letter-spacing:-.035em;margin:14px 0 12px}
+.sk p{font-size:15px;color:#E6ECFF;line-height:1.5}
 /* reveals */
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .rv.show{opacity:1;transform:none}
@@ -288,6 +295,7 @@ button{font:inherit;color:inherit}
   .wk{grid-template-columns:30px minmax(0,1fr) 24px;gap:6px 12px;padding:22px 0}.wk>.micro.mute{grid-column:1;grid-row:1}.wk h3{grid-column:2;grid-row:1;font-size:32px}.wk .ar{grid-column:3;grid-row:1}.wk .met{grid-column:2;grid-row:2}.wk:hover h3{transform:none}
   .wk .tags{grid-column:2/4;margin-top:0}
   .cols{grid-template-columns:1fr;gap:44px}
+  .soft{grid-template-columns:1fr 1fr;gap:28px 20px;margin-top:56px}
   .tr{grid-template-columns:1fr;gap:8px}.tr p,.tr .tg{grid-column:auto}
   .edu{grid-template-columns:1fr 1fr}.edu>div:first-child{grid-column:1/-1;padding-right:0}.edu>div:nth-child(2){padding-left:0;border-left:0}.edu>div+div{border-top:1px solid var(--line)}
   #gl{height:100%}.photo{height:min(62vh,460px);bottom:96px}
@@ -351,18 +359,18 @@ button{font:inherit;color:inherit}
   <div class="sec-h"><h2 class="big split">Experience</h2><a class="micro lnk" href="#resume">See the résumé ↓</a></div>
   <div class="stack">
     <article class="xp k-ink" style="--i:0">
-      <div class="xp-top micro"><span>01 / 04</span><span>Jul 2026 — Now</span><span>Cairo · Egypt &amp; GCC</span><span class="now">Current</span></div>
+      <div class="xp-top micro"><span>01 / 04</span><span>Jul 2026 — Now</span><span>Cairo · Egypt &amp; GCC</span><span>Student venture · part-time</span><span class="now">Current</span></div>
       <div class="xp-body">
-        <div class="xp-l"><h3>Solven</h3><p class="xp-role">Co-Founder &amp; Solutions Lead</p></div>
-        <div class="xp-r"><ul><li>Delivered a <b>booking website and private staff dashboard</b> for a pediatric clinic, live in production; building a WhatsApp booking assistant next.</li><li>Run discovery with clients and turn operational problems into <b>scoped workflows, integrations and delivery plans</b>; wrote the technical proposal for a courier and marketplace platform.</li><li>Built the go-to-market engine: a <b>280-company prospect database across 5 countries</b>, HubSpot CRM and outreach.</li></ul><div class="xp-tags micro"><span>Consulting</span><span>Solution architecture</span><span>AI agents</span><span>HubSpot</span></div></div>
+        <div class="xp-l"><h3>Solven</h3><p class="xp-role">Solutions Lead, founding team</p></div>
+        <div class="xp-r"><ul><li>Shipped a <b>live booking platform</b> for a pediatric clinic end to end, from discovery to launch: public booking site plus a <b>private staff dashboard</b>.</li><li>Built the go-to-market pipeline from scratch: <b>280 target companies across 5 countries</b> mapped in HubSpot CRM.</li><li>Led discovery and wrote the <b>technical proposal and architecture</b> for a courier and marketplace platform; designed a <b>multi-agent AI architecture</b>.</li></ul><div class="xp-tags micro"><span>Consulting</span><span>Solution architecture</span><span>AI agents</span><span>HubSpot</span></div></div>
       </div>
       <span class="xp-n" aria-hidden="true">01</span>
     </article>
     <article class="xp k-blue" style="--i:1">
-      <div class="xp-top micro"><span>02 / 04</span><span>Jul 2026</span><span>Cairo, Egypt</span></div>
+      <div class="xp-top micro"><span>02 / 04</span><span>Jul 2026</span><span>Cairo, Egypt</span><span>IT department</span></div>
       <div class="xp-body">
         <div class="xp-l"><h3>Dubizzle</h3><p class="xp-role">Information Technology Intern</p></div>
-        <div class="xp-r"><ul><li>Designed physical and logical topologies for an enterprise network: <b>redundant core switches, firewalls, VLAN segmentation</b> and out-of-band management.</li><li>Restored admin access on enterprise firewalls and core switches; worked hands-on with <b>CrowdStrike and Fortinet</b>.</li><li>Researched enterprise telephony and SIP trunking and <b>presented a comparison brief</b> to the IT team and my manager.</li></ul><div class="xp-tags micro"><span>Networking</span><span>FortiGate</span><span>CrowdStrike</span><span>VLANs</span></div></div>
+        <div class="xp-r"><ul><li>Designed an enterprise network built for resilience: <b>redundant core switches and firewalls</b>, edge routing, <b>VLAN segmentation</b> and out-of-band management.</li><li>Restored admin access to enterprise firewalls and core switches; hands-on with <b>CrowdStrike and Fortinet</b>.</li><li>Benchmarked enterprise telephony and SIP-trunking options and <b>presented a comparison brief</b> to the IT team.</li></ul><div class="xp-tags micro"><span>Networking</span><span>FortiGate</span><span>CrowdStrike</span><span>VLANs</span></div></div>
       </div>
       <span class="xp-n" aria-hidden="true">02</span>
     </article>
@@ -370,7 +378,7 @@ button{font:inherit;color:inherit}
       <div class="xp-top micro"><span>03 / 04</span><span>Sep 2026 — Now</span><span>AUC, Cairo</span><span class="now">Current</span></div>
       <div class="xp-body">
         <div class="xp-l"><h3>Al Quds Club</h3><p class="xp-role">Co-Head of Events</p></div>
-        <div class="xp-r"><ul><li>Co-lead event planning and delivery with one other head, <b>coordinating across the club’s committees</b>.</li><li>Ran recruiting: <b>screened applications, scheduled interviews</b> and kept candidates informed.</li></ul><div class="xp-tags micro"><span>Leadership</span><span>Events</span><span>Recruiting</span></div></div>
+        <div class="xp-r"><ul><li>One of <b>2 co-heads</b> running event planning and delivery across the club’s committees.</li><li>Ran recruiting end to end: <b>screened applications, scheduled interviews</b> and managed candidate communication.</li></ul><div class="xp-tags micro"><span>Leadership</span><span>Events</span><span>Recruiting</span></div></div>
       </div>
       <span class="xp-n" aria-hidden="true">03</span>
     </article>
@@ -378,7 +386,7 @@ button{font:inherit;color:inherit}
       <div class="xp-top micro"><span>04 / 04</span><span>Nov 2026</span><span>Cairo, Egypt</span></div>
       <div class="xp-body">
         <div class="xp-l"><h3>NCIMUN</h3><p class="xp-role">Marketing Team Leader</p></div>
-        <div class="xp-r"><ul><li>Led the marketing team and <b>allocated work day to day</b>.</li><li>Kept communication clear and <b>quality-checked every deliverable</b> before sign-off.</li></ul><div class="xp-tags micro"><span>Team lead</span><span>Marketing</span><span>Quality control</span></div></div>
+        <div class="xp-r"><ul><li>Led the marketing team and <b>allocated work day to day</b>.</li><li>Kept the team aligned and <b>quality-checked every deliverable</b> before sign-off.</li></ul><div class="xp-tags micro"><span>Team lead</span><span>Marketing</span><span>Quality control</span></div></div>
       </div>
       <span class="xp-n" aria-hidden="true">04</span>
     </article>
@@ -415,16 +423,22 @@ button{font:inherit;color:inherit}
   <div class="peek" id="peek" aria-hidden="true"><canvas id="peekc" width="760" height="475"></canvas><span class="micro" id="peekcap"></span></div>
 </section>
 
-<!-- ── WHAT I BUILD ── -->
-<section class="sec band-blue" id="build" aria-label="What I build">
-  <div class="sec-h"><h2 class="big split">What I love <span class="it">building.</span></h2></div>
+<!-- ── WHAT I BRING ── -->
+<section class="sec band-blue" id="build" aria-label="What I bring">
+  <div class="sec-h"><h2 class="big split">What I <span class="it">bring.</span></h2><span class="micro mute">Technical depth · people skills</span></div>
   <div class="cols">
-    <div class="col rv"><div class="hdr"><span class="micro mute">01</span><h3>Signals</h3></div><div class="pv"><canvas data-gen="wave"></canvas></div>
-      <ul><li>Embedded C · PIC16F877A</li><li>Verilog · ModelSim</li><li>VLANs · switching &amp; routing</li><li>FortiGate · CrowdStrike</li></ul></div>
+    <div class="col rv"><div class="hdr"><span class="micro mute">01</span><h3>Engineering</h3></div><div class="pv"><canvas data-gen="wave"></canvas></div>
+      <ul><li>Embedded C · PIC16F877A</li><li>Enterprise networks · VLANs</li><li>FortiGate · CrowdStrike</li><li>Verilog · ModelSim</li></ul></div>
     <div class="col rv"><div class="hdr"><span class="micro mute">02</span><h3>Cloud</h3></div><div class="pv"><canvas data-gen="cloud"></canvas></div>
-      <ul><li>Azure (AZ-900) · AWS</li><li>Docker · GitHub Actions</li><li>Vercel · Render</li><li>Production deploys</li></ul></div>
-    <div class="col rv"><div class="hdr"><span class="micro mute">03</span><h3>Automation</h3></div><div class="pv"><canvas data-gen="loop"></canvas></div>
-      <ul><li>CrewAI · LangChain</li><li>Claude API · n8n</li><li>Python · FastAPI</li><li>TypeScript · SQL</li></ul></div>
+      <ul><li>Microsoft Azure (AZ-900) · AWS</li><li>Docker · GitHub Actions</li><li>Vercel · Render · Linux</li><li>Production deploys</li></ul></div>
+    <div class="col rv"><div class="hdr"><span class="micro mute">03</span><h3>Automation &amp; AI</h3></div><div class="pv"><canvas data-gen="loop"></canvas></div>
+      <ul><li>Multi-agent systems · CrewAI</li><li>LangChain · Claude API · n8n</li><li>Python · FastAPI · SQL</li><li>TypeScript · Next.js</li></ul></div>
+  </div>
+  <div class="soft">
+    <div class="sk rv"><span class="micro mute">04</span><h3>Team building</h3><p>Ran recruiting for the Al Quds Club: screened applicants, scheduled interviews and brought new members in.</p></div>
+    <div class="sk rv"><span class="micro mute">05</span><h3>Communication</h3><p>Presented a telephony brief to Dubizzle’s IT team; IELTS 8.0, working in English and Arabic.</p></div>
+    <div class="sk rv"><span class="micro mute">06</span><h3>Client discovery</h3><p>Turn messy business problems into scoped proposals and architectures at Solven.</p></div>
+    <div class="sk rv"><span class="micro mute">07</span><h3>Leadership</h3><p>Co-head of events at Al Quds and led NCIMUN’s marketing team day to day.</p></div>
   </div>
 </section>
 
@@ -445,7 +459,7 @@ button{font:inherit;color:inherit}
       <h2 class="big split">The one-page <span class="it">version.</span></h2>
       <p>Everything on this site, in the format your hiring team expects: education, experience, projects and skills.</p>
       <div class="row"><a class="btn" href="/cv.pdf" download>Download PDF ↓</a><a class="btn ghost" href="/cv.pdf" target="_blank" rel="noopener">Open in new tab ↗</a></div>
-      <ul class="cv-meta micro"><li><b>3.72</b> GPA</li><li><b>AZ-900</b> certified</li><li><b>4</b> projects</li><li><b>2</b> roles + leadership</li></ul>
+      <ul class="cv-meta micro"><li><b>3.72</b> GPA</li><li><b>AZ-900</b> certified</li><li><b>4</b> projects</li><li><b>+20</b> 155 157 3750</li></ul>
     </div>
     <div class="cv-stage" id="cvStage">
       <a class="paper" id="paper" href="/cv.pdf" target="_blank" rel="noopener" aria-label="Open the CV PDF">
@@ -591,14 +605,14 @@ loadImg('data:image/webp;base64,UklGRvxAAABXRUJQVlA4WAoAAAAQAAAAfwIAgwIAQUxQSMQW
   varying vec2 v;
   float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
   float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}
-  float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
+  float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
   float b2(vec2 a){a=floor(a);return fract(dot(a,vec2(.5,a.y*.75)));}
   float bayer(vec2 a){return b2(.5*a)*.25+b2(a);}
   void main(){
     vec2 px=vec2(v.x*uRes.x,(1.-v.y)*uRes.y);
     vec2 disp=vec2(0.);
     for(int i=0;i<10;i++){vec3 r=uRip[i];float age=uTime-r.z;if(age<0.||age>2.6)continue;vec2 d=px-r.xy;float dist=length(d);
-      float rad=age*380.*uDpr;float w=exp(-pow((dist-rad)/(34.*uDpr),2.))*pow(1.-age/2.6,1.5);disp+=d/(dist+1.)*w*16.*uDpr;}
+      float rad=age*300.*uDpr;float k=age/2.6;float w=exp(-pow((dist-rad)/(56.*uDpr),2.))*(1.-k)*(1.-k)*smoothstep(0.,.25,age);disp+=d/(dist+1.)*w*8.*uDpr;}
     vec2 p=px+disp;
     float m=min(uRes.x,uRes.y);
     vec2 c=vec2(uRect.x+uRect.z*.5,uRect.y+uRect.w*.38)-uPar*26.*uDpr;
@@ -613,24 +627,11 @@ loadImg('data:image/webp;base64,UklGRvxAAABXRUJQVlA4WAoAAAAQAAAAfwIAgwIAQUxQSMQW
     float val=clamp(core*(.62+.75*swirl),0.,1.);
     vec3 cream=vec3(.937,.922,.89),ice=vec3(.80,.85,1.),cob=vec3(.169,.349,1.),deep=vec3(.06,.16,.62),navy=vec3(.035,.08,.28);
     vec3 sm=mix(cream,ice,smoothstep(.02,.3,val));sm=mix(sm,cob,smoothstep(.32,.68,val));sm=mix(sm,deep,smoothstep(.68,.9,val));sm=mix(sm,navy,smoothstep(.9,1.,val));
-    float cell=3.*uDpr;float bb=bayer(px/cell);float lv=val*4.+(bb-.5)*1.15;
+    float cell=2.;float bb=bayer(p/cell);float lv=val*4.+(bb-.5)*1.15;
     vec3 dq=lv<.55?cream:lv<1.5?ice:lv<2.6?cob:lv<3.5?deep:navy;
     float halo=smoothstep(edge+.12,edge,r);
-    vec3 col=mix(cream,mix(sm,dq,.6),halo);
-    col+=(h(px*.73+fract(t*7.)*91.)-.5)*.045;
-    vec2 pp=px-uPar*10.*uDpr;
-    vec2 iuv=(pp-uRect.xy)/uRect.zw;
-    if(iuv.x>0.&&iuv.x<1.&&iuv.y>0.&&iuv.y<1.){
-      float line=1.08-uIntro*1.2;
-      float cellR=7.*uDpr;float jit=(bayer(pp/cellR)-.5)*.06;
-      float vis=step(line+jit,iuv.y);
-      vec4 im=texture2D(uImg,iuv);im.a*=smoothstep(1.,.8,iuv.y)*vis;
-      float band=step(line+jit-.035,iuv.y)*(1.-vis);
-      vec2 f=fract(pp/cellR);float sq=step(.18,f.x)*step(.18,f.y);
-      float ta=texture2D(uImg,iuv).a;
-      col=mix(col,cob,band*sq*ta);
-      col=mix(col,im.rgb,im.a);
-    }
+    vec3 col=mix(cream,mix(sm,dq,.5),halo);
+    col+=(h(px*.73)-.5)*.03;
     gl_FragColor=vec4(col,1.);
   }`;
   function sh(type,src){const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o}
@@ -639,12 +640,9 @@ loadImg('data:image/webp;base64,UklGRvxAAABXRUJQVlA4WAoAAAAQAAAAfwIAgwIAQUxQSMQW
   const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
   const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
   const U={};['uRes','uTime','uHover','uDpr','uMouse','uRect','uImg','uRip','uIntro','uPar'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
-  const tex=gl.createTexture();
-  const img=new Image();img.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-    document.documentElement.classList.add('gl-on');ready=true};img.src=ph.src;
-  let ready=false,dpr=1,W=0,H=0,rect=[0,0,1,1];
-  function size(){dpr=Math.min(devicePixelRatio||1,1.6);const r=hero.getBoundingClientRect();W=cv.width=Math.round(r.width*dpr);H=cv.height=Math.round(r.height*dpr);
+  document.documentElement.classList.add('gl-on');let ready=true;
+  let dpr=.5,W=0,H=0,rect=[0,0,1,1];
+  function size(){dpr=.5;const r=hero.getBoundingClientRect();W=cv.width=Math.round(r.width*dpr);H=cv.height=Math.round(r.height*dpr);
     const pr=ph.getBoundingClientRect();rect=[(pr.left-r.left)*dpr,(pr.top-r.top)*dpr,pr.width*dpr,pr.height*dpr]}
   size();addEventListener('resize',size);addEventListener('photoplaced',size);document.fonts&&document.fonts.ready.then(size);
   const rip=new Float32Array(30).fill(-99);let ri=0,last=0,t0=performance.now();
@@ -653,14 +651,14 @@ loadImg('data:image/webp;base64,UklGRvxAAABXRUJQVlA4WAoAAAAQAAAAfwIAgwIAQUxQSMQW
   let mx=-9999,my=-9999,hov=0,hovT=0,lx=0,ly=0,parX=0,parY=0,parTX=0,parTY=0,introT0=-1;
   hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;parTX=(mx/r.width-.5)*2;parTY=(my/r.height-.5)*2;
     const pr=ph.getBoundingClientRect();hovT=(e.clientX>pr.left&&e.clientX<pr.right&&e.clientY>pr.top&&e.clientY<pr.bottom)?1:0;
-    const tt=now(),dd=Math.hypot(mx-lx,my-ly);if(!reduce&&tt-last>.11&&dd>18){addRip(mx,my);last=tt;lx=mx;ly=my}},{passive:true});
+    const tt=now(),dd=Math.hypot(mx-lx,my-ly);if(!reduce&&tt-last>.22&&dd>40){addRip(mx,my);last=tt;lx=mx;ly=my}},{passive:true});
   hero.addEventListener('pointerleave',()=>{hovT=0});
   hero.addEventListener('pointerdown',e=>{const r=hero.getBoundingClientRect();addRip(e.clientX-r.left,e.clientY-r.top)});
   let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(hero);
   let amb=0;
   function frame(){requestAnimationFrame(frame);if(!ready||!vis)return;const t=reduce?8:now();
-    if(!reduce&&t-amb>3.6){amb=t;addRip(rect[0]/dpr+rect[2]/dpr*.5,rect[1]/dpr+rect[3]/dpr*.38)}
-    hov+=(hovT-hov)*.05;parX+=(parTX-parX)*.06;parY+=(parTY-parY)*.06;if(introT0<0)introT0=t;const ik=reduce?1:Math.min(1,(t-introT0)/1.7),intro=1-Math.pow(1-ik,3);
+    if(!reduce&&t-amb>6){amb=t;addRip(rect[0]/dpr+rect[2]/dpr*.5,rect[1]/dpr+rect[3]/dpr*.38)}
+    hov+=(hovT-hov)*.05;parX+=(parTX-parX)*.06;parY+=(parTY-parY)*.06;if(!reduce){ph.style.setProperty('--px',(parX*10).toFixed(2)+'px');ph.style.setProperty('--py',(parY*6).toFixed(2)+'px')}if(introT0<0)introT0=t;const ik=reduce?1:Math.min(1,(t-introT0)/1.7),intro=1-Math.pow(1-ik,3);
     gl.viewport(0,0,W,H);gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uTime,t);gl.uniform1f(U.uHover,hov);gl.uniform1f(U.uDpr,dpr);gl.uniform1f(U.uIntro,intro);gl.uniform2f(U.uPar,reduce?0:parX,reduce?0:parY);
     gl.uniform2f(U.uMouse,mx*dpr,my*dpr);gl.uniform4f(U.uRect,rect[0],rect[1],rect[2],rect[3]);gl.uniform3fv(U.uRip,rip);gl.uniform1i(U.uImg,0);
     gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
@@ -705,7 +703,7 @@ const xps=$$('.xp');
 function stackFx(){if(innerWidth<820){xps.forEach(x=>x.style.transform='');return}
   xps.forEach((x,i)=>{const nx=xps[i+1];if(!nx){x.style.transform='';return}
     const a=x.getBoundingClientRect(),b=nx.getBoundingClientRect();const k=Math.min(1,Math.max(0,1-(b.top-a.top)/a.height));
-    x.style.transform='scale('+(1-k*.06)+')';x.style.filter='brightness('+(1-k*.25)+')'})}
+    x.style.transform='scale('+(1-k*.05).toFixed(4)+')';x.style.setProperty('--dim',(k*.35).toFixed(3))})}
 addEventListener('scroll',stackFx,{passive:true});addEventListener('resize',stackFx);stackFx();
 
 /* big marquee: drifts on its own, speeds up with scroll */
