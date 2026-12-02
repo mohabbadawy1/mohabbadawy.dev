@@ -646,7 +646,7 @@ function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onloa
     vec2 c=uCen-uPar*20.*uDpr;
     vec2 q=(p-c)/uSize;
     float t=uTime*.7;
-    float me=uLine*uLine*(3.-2.*uLine);
+    float me=uLine*uLine*uLine*(uLine*(uLine*6.-15.)+10.);
     float xc=(.15*sin(q.y*1.9+uPhase)+.06*sin(q.y*4.3-uPhase*1.2+t*.4))*me;
     q=vec2((q.x-xc)*(1.+me*12.),q.y/(1.+me*5.5));
     float ang=atan(q.y,q.x),r=length(q*vec2(1.,1.08));
@@ -720,7 +720,7 @@ function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onloa
     const T=target();if(!started){cx=T[0];cy=T[1];cs=T[2];started=true}
     if(reduce){cx=T[0];cy=T[1];cs=T[2]}else{vx=vx*.78+(T[0]-cx)*.03;vy=vy*.78+(T[1]-cy)*.03;vS=vS*.78+(T[2]-cs)*.03;cx+=vx;cy+=vy;cs+=vS}
     const dy=scrollY-lastY;lastY=scrollY;sv+=(Math.min(1,Math.abs(dy)/60)-sv)*.08;if(Math.abs(dy)>.5)lastScrollT=t;phase+=dy*.0045;
-    const lt=(!reduce&&t-lastScrollT<.25)?1:0;const kk=lt>line?.018:.009;lineV=lineV*.86+(lt-line)*kk;line=Math.min(1,Math.max(0,line+lineV));
+    const lt=(!reduce&&t-lastScrollT<.4)?1:0;const dt=Math.min(.05,Math.max(0,t-(lineV||t)));lineV=t;const tau=lt>line?.42:.6;line+=(lt-line)*(1-Math.exp(-dt/tau));
     if(!reduce&&scrollY<vh*.5&&t-amb>6){amb=t;addRip(cx,cy)}
     hov+=(hovT-hov)*.05;parX+=(parTX-parX)*.06;parY+=(parTY-parY)*.06;if(!reduce){ph.style.setProperty('--px',(parX*10).toFixed(2)+'px');ph.style.setProperty('--py',(parY*6).toFixed(2)+'px')}
     if(introT0<0)introT0=t;const ik=reduce?1:Math.min(1,(t-introT0)/1.7),intro=1-Math.pow(1-ik,3);
